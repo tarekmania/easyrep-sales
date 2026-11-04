@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Interne Bedarfsanalyse der EasyRep AG">
+<title>EasyRep Bedarfsanalyse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* EasyRep marketing system (DESIGN.md, Wise language in EasyRep blue): tone steps instead of lines, blue pill buttons, Schibsted Grotesk.
+   Layout: list of analyses -> editor (conversation form left, live summary right) -> customer proposal on A4 paper. */
+:root{
+  --primary: hsl(220 65% 45%);
+  --primary-ink: #fff;
+  --accent: hsl(210 80% 55%);
+  --ink: hsl(220 20% 10%);
+  --ink-soft: hsl(220 14% 34%);
+  --paper: #fff;
+  --ice: hsl(210 30% 96%);
+  --ice-strong: hsl(210 30% 92%);
+  --navy: hsl(220 60% 15%);
+  --on-dark: #fff;
+  --on-dark-soft: hsl(210 30% 86%);
+  --good: hsl(152 55% 30%);
+  --warn: hsl(32 85% 38%);
+  --bad: hsl(0 62% 44%);
+  --good-bg: hsl(150 45% 92%);
+  --warn-bg: hsl(38 90% 91%);
+  --bad-bg: hsl(0 70% 94%);
+  --font: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --primary: hsl(220 70% 60%); --primary-ink:#fff; --accent: hsl(210 70% 62%);
+    --ink: hsl(220 10% 95%); --ink-soft: hsl(215 14% 72%);
+    --paper: hsl(222 28% 8%); --ice: hsl(222 22% 13%); --ice-strong: hsl(222 20% 18%);
+    --navy: hsl(220 50% 20%); --on-dark:#fff; --on-dark-soft: hsl(210 25% 80%);
+    --good: hsl(150 50% 62%); --warn: hsl(38 85% 62%); --bad: hsl(0 75% 68%);
+    --good-bg: hsl(150 30% 17%); --warn-bg: hsl(35 40% 18%); --bad-bg: hsl(0 35% 19%);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --primary: hsl(220 70% 60%); --primary-ink:#fff; --accent: hsl(210 70% 62%);
+  --ink: hsl(220 10% 95%); --ink-soft: hsl(215 14% 72%);
+  --paper: hsl(222 28% 8%); --ice: hsl(222 22% 13%); --ice-strong: hsl(222 20% 18%);
+  --navy: hsl(220 50% 20%); --on-dark:#fff; --on-dark-soft: hsl(210 25% 80%);
+  --good: hsl(150 50% 62%); --warn: hsl(38 85% 62%); --bad: hsl(0 75% 68%);
+  --good-bg: hsl(150 30% 17%); --warn-bg: hsl(35 40% 18%); --bad-bg: hsl(0 35% 19%);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;color:var(--ink)}
+.logo{font-weight:900;font-size:24px;letter-spacing:-0.03em}
+.logo .rep{color:var(--accent)}
+.brand small{font-size:15px;font-weight:700;color:var(--ink-soft)}
+.savestate{font-size:14px;color:var(--ink-soft)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-radius:9999px;background:var(--primary);color:var(--primary-ink);font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.soft{background:var(--ice-strong);color:var(--ink)}
+.link{background:none;border:0;padding:0;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link.danger{color:var(--bad)}
+
+/* list */
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:40px 0 28px}
+.hero h1{font-size:clamp(32px,6vw,56px);font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-0.03em}
+.hero p{margin:12px 0 0;max-width:60ch;font-size:18px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.stat{background:var(--ice);border-radius:16px;padding:12px 16px;min-width:120px}
+.stat b{display:block;font-size:26px;font-weight:900;line-height:1.1}
+.stat span{font-size:14px;color:var(--ink-soft)}
+.rows{display:grid;gap:8px;padding-bottom:64px}
+.row{display:grid;grid-template-columns:minmax(0,2.2fr) 1fr 0.8fr 0.9fr 1fr 1.1fr;gap:16px;align-items:center;background:var(--ice);border-radius:16px;padding:16px 20px;text-decoration:none;color:var(--ink)}
+.row:hover{background:var(--ice-strong)}
+.row.head{background:none;padding:0 20px;font-size:14px;color:var(--ink-soft);font-weight:700}
+.row .firm{font-weight:700;font-size:17px}
+.row .sub{font-size:14px;color:var(--ink-soft)}
+@media (max-width:860px){
+  .row{grid-template-columns:1fr auto;gap:6px 12px}
+  .row.head{display:none}
+  .row .c-n,.row .c-chf,.row .c-by{display:none}
+}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:9999px;padding:4px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.pill.good{background:var(--good-bg);color:var(--good)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.neutral{background:var(--ice-strong);color:var(--ink)}
+.pill.blue{background:var(--primary);color:var(--primary-ink)}
+.empty{background:var(--ice);border-radius:24px;padding:40px;text-align:left}
+.note{font-size:14px;color:var(--ink-soft)}
+.banner{background:var(--warn-bg);color:var(--ink);border-radius:16px;padding:12px 16px;margin:0 0 16px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+/* editor */
+.ehead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 16px}
+.ehead h1{font-size:clamp(26px,4.4vw,40px);font-weight:900;text-transform:uppercase;letter-spacing:-0.03em;line-height:1.05}
+.ehead .meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.seg{display:inline-flex;background:var(--ice);border-radius:9999px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:9999px;min-height:40px;padding:0 18px;font-weight:700;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--primary);color:var(--primary-ink)}
+select.status{appearance:none;border:0;background:var(--ice-strong);border-radius:9999px;min-height:36px;padding:0 34px 0 14px;font-weight:700;font-size:14px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 15px,calc(100% - 13px) 15px;background-size:5px 5px;background-repeat:no-repeat}
+.secnav{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.secnav button{border:0;background:var(--ice);border-radius:9999px;min-height:36px;padding:0 14px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.secnav button .dot{width:8px;height:8px;border-radius:50%;background:var(--ice-strong)}
+.secnav button .dot.ok{background:var(--good)}
+.secnav button .dot.part{background:var(--warn)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:start;padding-bottom:96px}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+.sec{padding:28px 0 8px;scroll-margin-top:64px}
+.sec + .sec{margin-top:24px}
+.sec h2{font-size:28px;font-weight:900;text-transform:uppercase;letter-spacing:-0.02em;line-height:1.05}
+.sec .lead{margin:8px 0 0;font-size:17px;max-width:62ch}
+.ask{display:block;margin-top:6px;font-size:15px;color:var(--ink-soft)}
+.ask::before{content:"Frage: ";font-weight:700;color:var(--ink)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:20px}
+.fields .wide{grid-column:1/-1}
+@media (max-width:600px){.fields{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fl{font-weight:700;font-size:15px}
+.f input,.f textarea{width:100%;border:0;border-radius:12px;background:var(--ice);min-height:48px;padding:12px 14px;font-size:16px}
+.f textarea{min-height:96px;resize:vertical;line-height:1.45}
+.f input:focus,.f textarea:focus{outline:2px solid var(--ink);outline-offset:0}
+.f input::placeholder,.f textarea::placeholder{color:var(--ink-soft);opacity:.75}
+.unitwrap{position:relative}
+.unitwrap span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--ink-soft);pointer-events:none}
+.unitwrap input{padding-right:70px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:0;background:var(--ice);border-radius:9999px;min-height:40px;padding:0 14px;font-size:15px;cursor:pointer}
+.chip:hover{background:var(--ice-strong)}
+.chip[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink);font-weight:700}
+.sub-h{grid-column:1/-1;font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:-0.01em;margin-top:12px}
+
+/* processes */
+.procs{display:grid;gap:8px;margin-top:20px}
+.proc{background:var(--ice);border-radius:16px;padding:14px 16px;display:grid;gap:10px}
+.proc .pt{font-weight:700}
+.proc .chip{background:var(--paper)}
+.proc .chip[aria-pressed="true"]{background:var(--primary)}
+.proc input{border:0;border-radius:10px;background:var(--paper);min-height:40px;padding:8px 12px;width:100%;font-size:15px}
+
+/* pains */
+.pains{display:grid;gap:10px;margin-top:20px}
+.pain{background:var(--ice);border-radius:16px;padding:16px}
+.pain.on{background:var(--ice-strong)}
+.pain .ph{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.pain .ph b{font-size:17px}
+.toggle{flex:none;border:0;border-radius:9999px;min-height:38px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer;background:var(--paper)}
+.pain.on .toggle{background:var(--primary);color:var(--primary-ink)}
+.pain .pb{display:none;margin-top:12px;gap:12px}
+.pain.on .pb{display:grid}
+.pain .sol{font-size:14px;color:var(--ink-soft)}
+.pain .sol b{color:var(--ink)}
+.pain .chip{background:var(--paper)}
+.pain .chip[aria-pressed="true"]{background:var(--primary)}
+.pain input,.pain textarea{border:0;border-radius:10px;background:var(--paper);min-height:42px;padding:10px 12px;width:100%;font-size:15px}
+.pain textarea{min-height:64px;resize:vertical}
+.prow{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+@media (max-width:600px){.prow{grid-template-columns:1fr}}
+
+/* summary */
+.aside{position:sticky;top:64px;display:grid;gap:12px}
+@media (max-width:980px){.aside{position:static}}
+.card{border-radius:24px;padding:22px}
+.card.navy{background:var(--navy);color:var(--on-dark)}
+.card.ice{background:var(--ice)}
+.card h3{font-size:15px;font-weight:700;margin-bottom:10px}
+.navy h3{color:var(--on-dark-soft)}
+.big{font-size:52px;font-weight:900;line-height:1;letter-spacing:-0.03em}
+.bar{height:8px;border-radius:9999px;background:hsl(220 40% 30%);margin:14px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:inherit}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px}
+.kv b{font-weight:700;text-align:right}
+.kv .tot{font-weight:900;font-size:17px}
+.open{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.open li{display:flex;gap:8px}
+.open li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-top:8px}
+.open li.done::before{background:var(--good)}
+
+/* proposal */
+.ptools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;background:var(--ice);border-radius:24px;padding:20px;margin-bottom:20px}
+@media (max-width:760px){.ptools{grid-template-columns:1fr}}
+.ptools textarea{width:100%;border:0;border-radius:12px;background:var(--paper);min-height:110px;padding:12px 14px;font-size:15px;resize:vertical}
+.pbtns{display:flex;flex-direction:column;gap:8px}
+@media (max-width:760px){.pbtns{flex-direction:row;flex-wrap:wrap}}
+.paperwrap{overflow-x:auto;background:var(--ice-strong);border-radius:24px;padding:24px;margin-bottom:96px}
+@media (max-width:600px){.paperwrap{padding:12px;border-radius:16px}}
+
+/* modal */
+.modal{position:fixed;inset:0;background:hsl(220 40% 6% / .55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.show{display:flex}
+.modal .box{background:var(--paper);border-radius:24px;padding:24px;max-width:640px;width:100%;max-height:90vh;overflow:auto;display:grid;gap:14px}
+.modal h2{font-size:24px;font-weight:900;text-transform:uppercase;letter-spacing:-0.02em}
+.modal textarea{width:100%;min-height:220px;border:0;border-radius:12px;background:var(--ice);padding:12px 14px;font-size:15px;resize:vertical}
+.modal .acts{display:flex;gap:12px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:var(--on-dark);border-radius:9999px;padding:12px 20px;font-weight:700;font-size:15px;display:none;z-index:60;max-width:calc(100% - 32px)}
+.toast.show{display:block}
+.hidden{display:none !important}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
+
+/* additions: optional fields, filters, stats, review list, mobile bar */
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.filepick{display:flex;gap:12px;align-items:center;font-size:15px}
+.filepick input:focus-visible + *{outline:2px solid var(--ink)}
+details.more{margin-top:20px;background:var(--ice);border-radius:16px;padding:4px 16px}
+details.more[open]{padding-bottom:16px}
+details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"+";display:inline-block;width:22px;font-weight:900}
+details.more[open] summary::before{content:"\2212"}
+details.more .fields{margin-top:8px}
+details.more .f input,details.more .f textarea,details.more .chip{background:var(--paper)}
+details.more .chip[aria-pressed="true"]{background:var(--primary)}
+.fitwhy{margin-top:10px;font-size:14px}
+.fitwhy summary{cursor:pointer;color:var(--on-dark-soft)}
+.fitwhy .kv{color:var(--on-dark)}
+.herobtns{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.filters{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-bottom:16px}
+.filters .chip{min-height:36px;font-size:14px}
+.stat.due{background:var(--warn-bg)}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;padding-bottom:96px}
+.stbl{display:grid;grid-template-columns:minmax(0,1fr) auto auto 80px;gap:8px 14px;align-items:center;font-size:15px}
+.bar2{height:8px;border-radius:9999px;background:var(--ice-strong);overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--primary)}
+.aitext{white-space:pre-wrap;margin-bottom:12px;font-size:15px}
+.props{display:grid;gap:8px}
+.prop{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--ice);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px}
+.prop input{width:20px;height:20px;margin-top:2px;accent-color:var(--primary)}
+.toast{display:none;align-items:center;gap:12px}
+.toast.show{display:flex}
+.toast-act{border:0;background:var(--paper);color:var(--ink);border-radius:9999px;min-height:34px;padding:0 14px;font-weight:700;cursor:pointer}
+#minibar{display:none}
+@media (max-width:980px){
+  #minibar:not(.hidden){display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:12px;align-items:center;justify-content:space-between;background:var(--navy);color:var(--on-dark);padding:10px 16px calc(10px + env(safe-area-inset-bottom));font-size:15px}
+  #minibar .btn{min-height:40px;padding:0 16px}
+  #minibar > span{white-space:nowrap;font-size:14px}
+  body{padding-bottom:72px}
+  .toast{bottom:84px}
+}
+.backupbar{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;background:var(--ice);border-radius:16px;padding:12px 16px;margin-bottom:16px;font-size:15px}
+.backupbar.warn{background:var(--warn-bg)}
+.bbtns{display:flex;gap:20px;align-items:center}
+label.link{cursor:pointer}
+</style>
+<style id="doc-css"></style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#liste"><span class="logo">easy<span class="rep">rep</span></span><small>Bedarfsanalyse</small></a>
+    <span class="savestate" id="savestate" aria-live="polite"></span>
+  </header>
+  <div id="banner"></div>
+  <main id="app"></main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="box" id="modal-box"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div id="minibar" class="hidden" aria-label="Kurzübersicht"></div>
+
+<script>
+const EXAMPLE={"answers": {"firma": "Beispiel: Muster Haustechnik AG", "kontakt": "Beispiel Inhaber", "rolle": "Inhaber oder GL", "branche": "Handwerk und Haustechnik", "ort": "Lenzburg AG", "standorte": "1", "aussendienst": "18", "fz_lw": "14", "fz_pw": "3", "fz_lkw": "", "fz_andere": "2", "fz_vor2008": "1", "km_jahr": "22000", "marken": ["VW", "Mercedes-Benz"], "antrieb": ["Diesel"], "besitz": "Gemischt", "zuteilung": "Fest pro Person", "nutzung": ["Einsätze bei Kunden", "Baustellen"], "gebiet": "Mehrere Kantone", "einsaetze": "3", "heim": "Bei Mitarbeitenden", "privat": "Teilweise", "tele": "Keine", "software": "bexio", "ziel": "Dass das Büro am Morgen weiss, wer wo ist, und kein Bus mehr wegen der Batterie stehen bleibt.", "entscheider": "Sitzt im Gespräch", "start": "In 1 bis 3 Monaten", "bedenken": ["Datenschutz und Team"], "naechster": "Testfahrzeug", "notizen": "Beispieldatensatz zum Ausprobieren. Kann gelöscht werden.", "show_calc": "Ja", "rep_name": "", "rep_mail": "", "rep_tel": "", "ausloeser": ["Fahrzeug ausgefallen", "Viele MFK-Termine"], "anlass_text": "Letzten Winter sind zwei Busse am Morgen nicht angesprungen, zwei Kunden haben sich beschwert.", "quelle": "Kunde hat angefragt", "champion": "Leiterin Disposition", "naechster_datum": "", "laufzeit": "", "kuendigung": ""}, "pains": {"verspaetung": {"on": true, "sev": 3, "x": "25", "n": "Unsere Disposition telefoniert jeden Morgen eine Stunde herum.", "m": "kopf"}, "ausfall": {"on": true, "sev": 2, "x": "4", "n": "Im Winter springt jeden Monat ein Bus nicht an."}, "termine": {"on": true, "sev": 2, "x": "2", "n": "", "m": "excel"}, "admin": {"on": true, "sev": 2, "x": "4", "n": "", "m": "papier"}}, "meta": {"status": "Gespräch geführt", "intro": "Danke für das offene Gespräch. Sie möchten, dass Ihr Büro am Morgen weiss, wer wo ist, und dass kein Bus mehr wegen der Batterie stehen bleibt. Genau dort setzt EasyRep an: mit der Live-Karte für die Disposition und Meldungen, bevor ein Fahrzeug ausfällt. Auf den nächsten Seiten sehen Sie, wie das bei Ihren 19 Fahrzeugen aussieht.", "history": [{"status": "Gespräch geführt", "at": 0}]}};
+/* ---------- prices and content: the standardized analysis ---------- */
+const PRICES = {int:35, srv:5, enterpriseFrom:100};
+const BRANCHEN = {
+  "Handwerk und Haustechnik": "Monteure pünktlich beim Kunden, Fahrzeuge einsatzbereit.",
+  "Spitex und Pflege": "Touren planbar, Fahrzeuge zuverlässig, Daten geschützt.",
+  "Vermietung": "Wo jedes Fahrzeug steht und in welchem Zustand.",
+  "Service und Logistik": "Weniger Standzeit und weniger Telefonate mit der Garage.",
+  "Bau": "Fahrzeuge und Material dort, wo die Baustelle sie braucht.",
+  "Andere": ""
+};
+/* Which topics the rep should ask first, per industry. A starting order, to be adjusted with the stats view. */
+const INDUSTRY_FIRST = {
+  "Handwerk und Haustechnik": ["verspaetung","ausfall","admin","termine","nachweis"],
+  "Spitex und Pflege": ["verspaetung","nachweis","admin","termine","ausfall"],
+  "Vermietung": ["sicherheit","auslastung","termine","werkstatt","kosten"],
+  "Service und Logistik": ["verspaetung","ausfall","werkstatt","treibstoff","auslastung"],
+  "Bau": ["sicherheit","ausfall","auslastung","werkstatt","kosten"]
+};
+const METHODS = [
+  {v:"nicht", l:"Gar nicht"},
+  {v:"kopf", l:"Im Kopf oder per Telefon"},
+  {v:"papier", l:"Papier"},
+  {v:"excel", l:"Excel"},
+  {v:"software", l:"Software"}
+];
+const SEV = [{v:1,l:"Etwas"},{v:2,l:"Deutlich"},{v:3,l:"Stark"}];
+const nfmt = new Intl.NumberFormat("de-CH",{maximumFractionDigits:0});
+const nf = v => nfmt.format(Math.round(Number(v)||0));
+/* Each topic: question, optional number, how it is done today (pk = old process key), customer-facing texts. */
+const PAINS = [
+  {k:"verspaetung", l:"Kunden warten, Büro sucht Fahrzeuge", pk:"dispo", pl:"Wissen, wo die Fahrzeuge sind", pe:"Live-Karte mit allen Fahrzeugen",
+   q:"Wie oft fragt jemand im Büro, wo ein Fahrzeug oder Monteur gerade ist?",
+   x:{l:"Rückfragen pro Woche", u:"pro Woche"},
+   dl:"Kunden fragen nach, wann jemand kommt, und das Büro muss die Fahrer anrufen, um es zu erfahren.",
+   st:"Ortung und Live-Karte",
+   s:"Alle Fahrzeuge erscheinen live auf einer Karte. Das Büro sieht, wer am nächsten beim Kunden ist, und kann eine Ankunftszeit nennen, ohne den Fahrer anzurufen.",
+   y:x=>`Bei rund ${nf(x)} Rückfragen pro Woche genügt künftig meist ein Blick auf die Karte.`},
+  {k:"ausfall", l:"Fahrzeuge fallen unerwartet aus",
+   q:"Wann ist zuletzt ein Fahrzeug unerwartet stehen geblieben? Was hat das gekostet, mit Abschleppen und verlorenem Einsatz?",
+   x:{l:"Ausfälle pro Jahr", u:"pro Jahr"},
+   dl:"Fahrzeuge bleiben unerwartet stehen, oft am Morgen mit leerer Batterie. Einsätze fallen aus oder müssen verschoben werden.",
+   st:"Zustand und Meldungen",
+   s:"EasyRep verfolgt die Batteriespannung jedes Fahrzeugs und meldet tiefe Werte, bevor der Wagen nicht mehr anspringt. Je nach Modell kommen Fehlercodes mit verständlicher Einordnung dazu.",
+   y:x=>`Bei rund ${nf(x)} Ausfällen im Jahr zählt jede Warnung, die früher kommt.`},
+  {k:"termine", l:"Service und MFK gehen vergessen", pk:"service", pl:"Service- und MFK-Termine", pe:"Wartungsplan mit Erinnerung",
+   q:"Wie behalten Sie Service und MFK heute im Blick? Ist schon eine Frist verpasst worden?",
+   x:{l:"Verpasste Fristen im letzten Jahr", u:""},
+   dl:"Service- und MFK-Termine hängen an Einzelpersonen und Listen. Fristen gehen vergessen.",
+   st:"Wartungsplan und MFK-Erinnerung",
+   s:"Service und MFK werden pro Fahrzeug geführt. Die MFK-Erinnerung meldet sich in Stufen, die Sie festlegen, zum Beispiel 60, 30 und 7 Tage vorher, in der App und per E-Mail.",
+   y:x=>`Fristen wie die ${nf(x)} verpassten im letzten Jahr meldet die App rechtzeitig.`},
+  {k:"werkstatt", l:"Werkstattkosten hoch oder schwer vergleichbar", pk:"werkstatt", pl:"Werkstattaufträge und Offerten", pe:"Aufträge und Offerten an einem Ort",
+   q:"Mit wie vielen Garagen arbeiten Sie? Wie vergleichen Sie Offerten?",
+   x:{l:"Werkstattkosten pro Fahrzeug und Jahr", u:"CHF"},
+   dl:"Aufträge laufen über Telefon und E-Mail, Offerten sind schwer zu vergleichen, und die Kosten pro Fahrzeug sind nicht auf einen Blick sichtbar.",
+   st:"Werkstatt und Wartung",
+   s:"Aufträge, Offerten und Termine mit Ihren Garagen liegen an einem Ort. Sie geben Offerten frei und sehen die Kosten pro Fahrzeug.",
+   y:x=>`Bei rund CHF ${nf(x)} Werkstattkosten pro Fahrzeug und Jahr lohnt sich jeder Vergleich.`},
+  {k:"treibstoff", l:"Treibstoff teuer, Tankbelege aufwendig", pk:"tank", pl:"Tankbelege und Tankkarten", pe:"Beleg hochladen, wird den Fahrzeugen zugeordnet",
+   q:"Wie viel geben Sie pro Monat für Treibstoff aus? Wer prüft die Tankkarten-Abrechnung?",
+   x:{l:"Treibstoffkosten pro Monat, ganze Flotte", u:"CHF"},
+   dl:"Die Treibstoffkosten sind hoch, und die Abrechnung der Tankkarten wird von Hand geprüft.",
+   st:"Treibstoff und Fahrweise",
+   s:"Tankkarten-Abrechnungen und Belege laden Sie als PDF oder Bild hoch. EasyRep liest die Tankvorgänge aus und ordnet sie den Fahrzeugen zu. Zusammen mit der Fahrweise sehen Sie, wo der Verbrauch entsteht.",
+   y:x=>`Bei rund CHF ${nf(x)} Treibstoff pro Monat sehen Sie künftig, welches Fahrzeug wie viel verbraucht.`},
+  {k:"fahrweise", l:"Schäden, Unfälle, harte Fahrweise", pk:"schaden", pl:"Schäden und Unfälle", pe:"Meldung direkt nach einem Unfall",
+   q:"Wie viele Schäden gab es im letzten Jahr? Wie haben sich die Versicherungsprämien entwickelt?",
+   x:{l:"Schäden im letzten Jahr", u:""},
+   dl:"Schäden und harte Fahrweise belasten Material, Reparaturkosten und Versicherung.",
+   st:"Fahrweise und Unfallmeldung",
+   s:"Die Fahrweise wird pro Fahrzeug ausgewertet: Bremsen, Beschleunigen, Kurven. Nach einem Unfall kommt sofort eine Meldung. Ziel ist, Material zu schonen, nicht Personen zu überwachen.",
+   y:x=>`Bei ${nf(x)} Schäden im letzten Jahr zeigt die Auswertung, wo sich ein Gespräch im Team lohnt.`},
+  {k:"sicherheit", l:"Diebstahl, Abschleppen, falsches Gebiet",
+   q:"Ist schon ein Fahrzeug gestohlen oder abgeschleppt worden? Gibt es Gebiete, die ein Fahrzeug nicht verlassen sollte?",
+   dl:"Wenn ein Fahrzeug gestohlen, abgeschleppt oder ausserhalb des Gebiets unterwegs ist, merken Sie es spät.",
+   st:"Abschleppmeldung und Zonen",
+   s:"EasyRep meldet, wenn ein Fahrzeug ohne Zündung bewegt wird. Mit Zonen erhalten Sie eine Meldung, wenn ein Fahrzeug ein Gebiet verlässt oder betritt."},
+  {k:"admin", l:"Viel Handarbeit mit Fahrtenbuch und Listen", pk:"fahrtenbuch", pl:"Fahrtenbuch und Kilometer", pe:"Automatisch bei jeder Fahrt",
+   q:"Wie wird das Fahrtenbuch heute geführt? Wie viele Stunden pro Woche gehen für die Fahrzeug-Administration drauf?",
+   x:{l:"Stunden pro Woche für Fahrzeug-Administration", u:"Std."},
+   dl:"Fahrtenbuch, Kilometer und Listen werden von Hand nachgeführt.",
+   st:"Automatisches Fahrtenbuch",
+   s:"Jede Fahrt wird mit Start, Ziel und Kilometern erfasst und lässt sich als Dienst- oder Privatfahrt einordnen. Das Fahrtenbuch schreibt sich selbst.",
+   y:x=>`Von den rund ${nf(x)} Stunden pro Woche für die Administration wird ein Teil frei.`},
+  {k:"kosten", l:"Kein Überblick über Kosten pro Fahrzeug", pk:"kosten", pl:"Kosten pro Fahrzeug", pe:"Alle Kosten pro Fahrzeug zusammengeführt",
+   q:"Wissen Sie, welches Fahrzeug Sie am meisten kostet?",
+   dl:"Treibstoff, Werkstatt und Versicherung liegen in verschiedenen Belegen. Was ein Fahrzeug wirklich kostet, ist unklar.",
+   st:"Kosten und Auswertungen",
+   s:"Treibstoff, Werkstatt und Versicherung kommen pro Fahrzeug zusammen. Berichte zeigen, welches Fahrzeug teuer wird und wann sich ein Ersatz lohnt."},
+  {k:"auslastung", l:"Fahrzeuge stehen herum, Auslastung unklar",
+   q:"Wie viele Fahrzeuge sind an einem normalen Tag wirklich unterwegs?",
+   dl:"Es ist unklar, welche Fahrzeuge wirklich gebraucht werden und welche oft stehen.",
+   st:"Auslastung und Standzeiten",
+   s:"Sie sehen, welche Fahrzeuge wie oft fahren und wie lange sie stehen. Das ist die Grundlage, um Fahrzeuge besser zu verteilen oder eines einzusparen."},
+  {k:"nachweis", l:"Einsätze bei Kunden schwer belegbar", pk:"zeit", pl:"Arbeitszeit und Einsatznachweise", pe:"Fahrten als Nachweis, Stempeln in der App",
+   q:"Wie belegen Sie heute, wann jemand beim Kunden war?",
+   dl:"Wann jemand beim Kunden angekommen und wieder abgefahren ist, lässt sich im Nachhinein schwer belegen.",
+   st:"Fahrten als Nachweis",
+   s:"Jede Fahrt zeigt, wann ein Fahrzeug beim Kunden angekommen und wieder losgefahren ist. Auf Wunsch stempeln Mitarbeitende ihre Arbeitszeit in der App ein und aus."}
+];
+const ASSUME = {verbrauch:9, preis:1.9, stundensatz:60, ausfallkosten:800, pct_fuel:5, pct_admin:30, pct_calls:50, pct_ausfall:25, pct_werkstatt:5};
+const STATUSES = ["Entwurf","Gespräch geführt","Vorschlag gesendet","Gewonnen","Verloren"];
+const LOST_REASONS = ["Preis","Kein Bedarf","Konkurrenz","Zeitpunkt","Keine Antwort mehr","Fahrzeuge passen nicht","Andere"];
+const INT_FIELDS = new Set(["standorte","aussendienst","fz_lw","fz_pw","fz_lkw","fz_andere","fz_vor2008","km_jahr","einsaetze","n_int","n_srv"]);
+const AUSLOESER_NONE = "Kein besonderer Anlass";
+
+/* Fields with o:1 are optional and sit behind "Weitere Angaben". The core is what a 15-minute call needs. */
+const SECTIONS = [
+  {id:"anlass", t:"Kunde und Anlass", lead:"Zuerst der Grund für das Gespräch. Wer einen Anlass hat, entscheidet schneller.", q:"Was hat Sie dazu gebracht, sich jetzt mit dem Thema zu beschäftigen?", fields:[
+    {k:"firma", t:"text", l:"Firma", ph:"z. B. Muster Haustechnik AG"},
+    {k:"kontakt", t:"text", l:"Ansprechperson", ph:"Vorname Name"},
+    {k:"branche", t:"chips", l:"Branche", o:Object.keys(BRANCHEN), w:1},
+    {k:"anlass_text", t:"area", l:"Warum jetzt?", ph:"In den Worten des Kunden. Erscheint nicht im Vorschlag.", w:1},
+    {k:"ausloeser", t:"multi", l:"Konkreter Anlass", o:["Fahrzeug ausgefallen","Unfall oder Schaden","Viele MFK-Termine","Flotte wird erneuert","Versicherung wird teurer","Neuer Standort oder mehr Personal","Vertrag mit Anbieter läuft aus",AUSLOESER_NONE], w:1},
+    {k:"rolle", t:"chips", l:"Rolle der Ansprechperson", o:["Inhaber oder GL","Fuhrpark","Disposition","Administration","Andere"], w:1, o_:1},
+    {k:"quelle", t:"chips", l:"Wie kam der Kontakt zustande?", o:["Kunde hat angefragt","Auf unsere Nachricht","Empfehlung","Werkstatt-Partner","Event","Andere"], w:1, o_:1},
+    {k:"ort", t:"text", l:"Ort und Kanton", ph:"z. B. Lenzburg AG", o_:1},
+    {k:"website", t:"text", l:"Website", ph:"z. B. muster-haustechnik.ch", o_:1}
+  ]},
+  {id:"themen", t:"Was bremst", lead:"Nur anklicken, was der Kunde selbst nennt oder bestätigt. Die ersten Themen sind die, die in seiner Branche am häufigsten zählen. Die drei stärksten kommen ausführlich in den Vorschlag.", special:"pains", fields:[]},
+  {id:"flotte", t:"Flotte", lead:"Wie viele Fahrzeuge, welche Art, wie alt.", q:"Welche Fahrzeuge haben Sie, und von welchem Jahrgang sind die meisten?", fields:[
+    {k:"fz_lw", t:"num", l:"Lieferwagen bis 3,5 t"},
+    {k:"fz_pw", t:"num", l:"Personenwagen"},
+    {k:"fz_lkw", t:"num", l:"Lastwagen über 3,5 t"},
+    {k:"fz_andere", t:"num", l:"Anhänger und Maschinen"},
+    {k:"fz_vor2008", t:"num", l:"Davon älter als Baujahr 2008"},
+    {k:"km_jahr", t:"num", l:"Kilometer pro Fahrzeug und Jahr", u:"km"},
+    {k:"fahrzeugliste", t:"list", l:"Fahrzeugliste", q:"Können Sie uns Ihre Fahrzeugliste schicken? Marke, Modell, Jahrgang genügen.", w:1, o_:1},
+    {k:"marken", t:"multi", l:"Marken", o:["VW","Mercedes-Benz","Ford","Renault","Peugeot oder Citroën","Fiat","Toyota","Iveco","Andere"], w:1, o_:1},
+    {k:"antrieb", t:"multi", l:"Antrieb", o:["Diesel","Benzin","Elektro","Hybrid"], w:1, o_:1},
+    {k:"besitz", t:"chips", l:"Finanzierung", o:["Kauf","Leasing","Miete","Gemischt"], o_:1},
+    {k:"zuteilung", t:"chips", l:"Zuteilung", o:["Fest pro Person","Pool","Gemischt"], o_:1},
+    {k:"standorte", t:"num", l:"Anzahl Standorte", o_:1}
+  ]},
+  {id:"einsatz", t:"Einsatz", lead:"Wofür die Fahrzeuge gebraucht werden.", q:"Wie sieht ein normaler Tag eines Fahrzeugs bei Ihnen aus?", fields:[
+    {k:"nutzung", t:"multi", l:"Wofür werden die Fahrzeuge gebraucht?", o:["Einsätze bei Kunden","Lieferungen und Touren","Baustellen","Vermietung an Dritte","Interne Fahrten"], w:1},
+    {k:"gebiet", t:"chips", l:"Einsatzgebiet", o:["Region","Mehrere Kantone","Ganze Schweiz","Auch Ausland"], w:1},
+    {k:"privat", t:"chips", l:"Private Nutzung", o:["Nicht erlaubt","Erlaubt","Teilweise"], w:1, o_:1},
+    {k:"heim", t:"chips", l:"Wo stehen die Fahrzeuge über Nacht?", o:["Am Betrieb","Bei Mitarbeitenden","Beides"], o_:1},
+    {k:"einsaetze", t:"num", l:"Einsätze pro Fahrzeug und Tag", o_:1},
+    {k:"aussendienst", t:"num", l:"Mitarbeitende unterwegs", o_:1}
+  ]},
+  {id:"entscheid", t:"Ziel und Entscheid", lead:"Was ein Erfolg wäre, wer entscheidet, und womit wir verglichen werden.", fields:[
+    {k:"ziel", t:"area", l:"Was wäre in sechs Monaten ein Erfolg?", q:"Woran würden Sie merken, dass sich EasyRep gelohnt hat?", ph:"Erscheint im Vorschlag", w:1},
+    {k:"entscheider", t:"chips", l:"Wer entscheidet?", o:["Sitzt im Gespräch","Weitere Person","Gremium oder VR"], w:1},
+    {k:"entscheider_name", t:"text", l:"Name und Rolle", ph:"falls nicht im Gespräch", show:A=>A.entscheider&&A.entscheider!=="Sitzt im Gespräch"},
+    {k:"tele", t:"chips", l:"Haben Sie heute schon ein Ortungs- oder Telematiksystem?", o:["Keine","Ja"], w:1},
+    {k:"tele_anbieter", t:"text", l:"Welcher Anbieter?", ph:"falls ja", show:A=>A.tele==="Ja"},
+    {k:"vertrag_bis", t:"text", l:"Vertrag läuft bis", ph:"z. B. März 2027", show:A=>A.tele==="Ja"},
+    {k:"start", t:"chips", l:"Wann soll es losgehen?", o:["Sofort","In 1 bis 3 Monaten","Später","Offen"], w:1},
+    {k:"bedenken", t:"multi", l:"Bedenken", q:"Was müsste geklärt sein, damit Sie starten?", o:["Datenschutz und Team","Kosten","Aufwand der Einführung","Laufender Vertrag","Passt es zu unseren Fahrzeugen?"], w:1},
+    {k:"naechster", t:"chips", l:"Nächster Schritt", o:["Demo in der App","Testfahrzeug","Offerte","Abschlusstermin vor Ort"], w:1},
+    {k:"naechster_datum", t:"date", l:"Wann?"},
+    {k:"ablauf", t:"chips", l:"Wie wird entschieden?", q:"Wie gehen Sie vor, bis Sie sich entscheiden?", o:["Direkt nach dem Gespräch","Nach einem Test","Nach Offertvergleich","Im Gremium oder VR"], w:1, o_:1},
+    {k:"unterschrift", t:"text", l:"Wer unterschreibt?", ph:"Name und Rolle", o_:1},
+    {k:"champion", t:"text", l:"Wer treibt das intern voran?", ph:"Name und Rolle", o_:1},
+    {k:"kriterien", t:"multi", l:"Worauf achtet er beim Entscheid?", o:["Preis","Einfache Bedienung","Datenschutz","Schweizer Anbieter","Schnelle Einführung","Schnittstellen","Persönlicher Support"], w:1, o_:1},
+    {k:"konkurrenz", t:"multi", l:"Womit vergleicht er?", o:["Mit nichts","Anderer Telematik-Anbieter","Hersteller-Telematik","Bleibt bei Excel oder Papier"], w:1, o_:1},
+    {k:"konkurrenz_name", t:"text", l:"Welcher Anbieter?", ph:"falls genannt", o_:1},
+    {k:"oem", t:"chips", l:"Haben Fahrzeuge schon Hersteller-Telematik?", q:"z. B. Mercedes PRO oder VW-Dienste", o:["Ja","Nein","Unklar"], o_:1},
+    {k:"kosten_heute", t:"num", l:"Was kostet die Flotte heute pro Jahr?", u:"CHF", q:"Treibstoff, Werkstatt, Versicherung, Leasing grob zusammen", o_:1},
+    {k:"budget", t:"num", l:"Budget für eine Lösung pro Monat", u:"CHF", o_:1},
+    {k:"software", t:"text", l:"Weitere Software im Betrieb", ph:"z. B. bexio, Abacus, easyjob", o_:1},
+    {k:"notizen", t:"area", l:"Interne Notizen", ph:"Erscheint nicht im Vorschlag", w:1, o_:1}
+  ]},
+  {id:"angebot", t:"Angebot", lead:"Leere Felder übernehmen die Werte aus Flotte und die Standardpreise. Lastwagen und Fahrzeuge vor 2008 stehen zuerst als «zu prüfen» im Angebot.", fields:[
+    {k:"n_int", t:"num", l:"Fahrzeuge mit Stecker (Intelligence)"},
+    {k:"n_srv", t:"num", l:"Fahrzeuge ohne Stecker (Service)"},
+    {k:"preis_int", t:"num", l:"Preis Intelligence pro Fahrzeug und Monat", u:"CHF", ph:String(PRICES.int)},
+    {k:"preis_srv", t:"num", l:"Preis Service pro Fahrzeug und Monat", u:"CHF", ph:String(PRICES.srv)},
+    {k:"aktivierung", t:"num", l:"Aktivierungsgebühr pro Fahrzeug, einmalig", u:"CHF", ph:"fehlt noch"},
+    {k:"laufzeit", t:"text", l:"Vertragsdauer", ph:"z. B. 12 Monate"},
+    {k:"kuendigung", t:"text", l:"Kündigungsfrist", ph:"z. B. 3 Monate auf Ende der Laufzeit"},
+    {k:"gueltig", t:"text", l:"Angebot gültig bis", ph:"leer: 30 Tage ab Vorschlag"},
+    {k:"show_calc", t:"chips", l:"Rechenbeispiel im Vorschlag zeigen", o:["Ja","Nein"]},
+    {k:"rep_name", t:"text", l:"Ihr Name"},
+    {k:"rep_mail", t:"text", l:"Ihre E-Mail"},
+    {k:"rep_tel", t:"text", l:"Ihr Telefon"},
+    {h:"Annahmen für das Rechenbeispiel", o_:1},
+    {k:"verbrauch", t:"num", l:"Verbrauch", u:"l/100 km", ph:String(ASSUME.verbrauch), o_:1},
+    {k:"preis", t:"num", l:"Treibstoffpreis pro Liter", u:"CHF", ph:"1.90", o_:1},
+    {k:"stundensatz", t:"num", l:"Kosten pro Stunde Büroarbeit", u:"CHF", ph:String(ASSUME.stundensatz), o_:1},
+    {k:"ausfallkosten", t:"num", l:"Kosten pro Ausfall", u:"CHF", ph:String(ASSUME.ausfallkosten), q:"Abschleppen, Ersatz, verlorener Einsatz", o_:1},
+    {k:"pct_fuel", t:"num", l:"Weniger Treibstoff", u:"%", ph:String(ASSUME.pct_fuel), o_:1},
+    {k:"pct_admin", t:"num", l:"Weniger Administration", u:"%", ph:String(ASSUME.pct_admin), o_:1},
+    {k:"pct_calls", t:"num", l:"Weniger Rückfragen", u:"%", ph:String(ASSUME.pct_calls), o_:1},
+    {k:"pct_ausfall", t:"num", l:"Weniger Ausfälle", u:"%", ph:String(ASSUME.pct_ausfall), o_:1},
+    {k:"pct_werkstatt", t:"num", l:"Tiefere Werkstattkosten", u:"%", ph:String(ASSUME.pct_werkstatt), o_:1}
+  ]}
+];
+const FIELD = {}; SECTIONS.forEach(s=>s.fields.forEach(f=>{if(f.k)FIELD[f.k]=f}));
+
+/* ---------- helpers ---------- */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Reads what people actually type: "25.000", "25'000", "25 000", "ca. 20", "1,9", "−5" (clamped to 0). */
+function num(v){
+  const m=String(v??"").replace(/−/g,"-").match(/-?\d[\d’'\s.,]*/);
+  if(!m) return 0;
+  let s=m[0].replace(/[’'\s]/g,"").replace(/[.,]+$/,"");
+  if(/^-?\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,"");
+  else if(/^-?\d{1,3}(,\d{3}){2,}$/.test(s)) s=s.replace(/,/g,"");
+  else s=s.replace(",",".");
+  const n=parseFloat(s);
+  return Number.isFinite(n)?Math.max(0,n):0;
+}
+const int = v=>Math.round(num(v));
+const has = v=>Array.isArray(v)?v.length>0:(v!==undefined&&v!==null&&String(v).trim()!=="");
+const chf = v=>"CHF "+nf(v);
+const chf2 = v=>"CHF "+(Math.round(v*100)/100).toFixed(2);
+const f2 = v=>(Math.round(v*100)/100).toFixed(2);
+const listJoin = a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" und "+a[a.length-1];
+const clean = s=>String(s||"").replace(/ß/g,"ss").replace(/\s*[—–]\s*/g,", ");
+const fmtDate = (d,withTime)=>new Date(d).toLocaleDateString("de-CH",withTime?{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}:{day:"numeric",month:"long",year:"numeric"});
+const todayStr = ()=>fmtDate(Date.now());
+const isoToday = ()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+function toast(msg,action){
+  const t=$("#toast");t.innerHTML=`<span>${esc(msg)}</span>${action?` <button type="button" class="toast-act">${esc(action.label)}</button>`:""}`;
+  t.classList.add("show");
+  if(action) t.querySelector(".toast-act").onclick=()=>{t.classList.remove("show");action.run()};
+  clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),action?9000:3600);
+}
+function newId(){return "a"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function painOn(a,k){return !!(a.pains&&a.pains[k]&&a.pains[k].on)}
+function painMethod(a,p){return (a.pains&&a.pains[p.k]&&a.pains[p.k].m)||(p.pk&&a.prozesse&&a.prozesse[p.pk]&&a.prozesse[p.pk].m)||""}
+const clone = o=>JSON.parse(JSON.stringify(o));
+function getPath(o,p){return p.reduce((x,k)=>x==null?undefined:x[k],o)}
+function setPath(o,p,v){let x=o;for(let i=0;i<p.length-1;i++){if(!x[p[i]]||typeof x[p[i]]!=="object"||Array.isArray(x[p[i]]))x[p[i]]={};x=x[p[i]]}x[p[p.length-1]]=v}
+function deepMerge(a,b){
+  if(!a||typeof a!=="object"||Array.isArray(a)) return clone(b);
+  const out=clone(a);
+  for(const k in b){const bv=b[k],av=out[k];out[k]=(bv&&typeof bv==="object"&&!Array.isArray(bv)&&av&&typeof av==="object"&&!Array.isArray(av))?deepMerge(av,bv):clone(bv)}
+  return out;
+}
+function painOrder(branche){
+  const first=INDUSTRY_FIRST[branche]||[];
+  return [...first.map(k=>PAINS.find(p=>p.k===k)),...PAINS.filter(p=>!first.includes(p.k))];
+}
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);toast("In die Zwischenablage kopiert");return true}
+  catch(e){openModal(`<h2 id="modal-title">Text kopieren</h2><p style="margin:0">Kopieren war nicht möglich. Markieren Sie den Text und kopieren Sie ihn selbst.</p><label class="hidden" for="copy-ta">Text</label><textarea id="copy-ta" readonly>${esc(text)}</textarea><div class="acts"><button class="btn" id="mcancel">Schliessen</button></div>`);$("#mcancel").onclick=closeModal;$("#copy-ta").select();return false}
+}
+
+/* ---------- logic: offer, savings, fit ---------- */
+function calc(a){
+  const A=a.answers||{}, P=a.pains||{};
+  const road=int(A.fz_pw)+int(A.fz_lw)+int(A.fz_lkw);
+  const other=int(A.fz_andere);
+  const total=road+other;
+  const autoCheck=Math.min(road,int(A.fz_lkw)+Math.min(int(A.fz_vor2008),int(A.fz_pw)+int(A.fz_lw)));
+  const nInt=has(A.n_int)?int(A.n_int):road-autoCheck;
+  const nCheck=has(A.n_int)?0:autoCheck;
+  const nSrv=has(A.n_srv)?int(A.n_srv):other;
+  const pInt=has(A.preis_int)?num(A.preis_int):PRICES.int;
+  const pSrv=has(A.preis_srv)?num(A.preis_srv):PRICES.srv;
+  const monthly=nInt*pInt+nSrv*pSrv;
+  const yearCost=monthly*12;
+  const enterprise=(nInt+nSrv+nCheck)>=PRICES.enterpriseFrom;
+  const act=has(A.aktivierung)?num(A.aktivierung)*(nInt+nCheck):null;
+  const g=k=>has(A[k])?num(A[k]):ASSUME[k];
+  const x=k=>num(P[k]&&P[k].x);
+  const rate=g("stundensatz");
+  const levers=[];
+  if(painOn(a,"treibstoff")||painOn(a,"fahrweise")){
+    let base=0, basis="";
+    if(painOn(a,"treibstoff")&&x("treibstoff")>0){base=x("treibstoff")*12;basis=`${chf(x("treibstoff"))} Treibstoff pro Monat × 12`}
+    else if(int(A.km_jahr)>0&&nInt>0){base=nInt*int(A.km_jahr)*g("verbrauch")/100*g("preis");basis=`${nf(nInt)} Fahrzeuge × ${nf(A.km_jahr)} km × ${String(g("verbrauch")).replace(".",",")} l/100 km × CHF ${f2(g("preis"))}`}
+    if(base>0) levers.push({k:"fuel",l:"Weniger Treibstoff durch ruhigere Fahrweise",basis,base,pct:g("pct_fuel"),v:base*g("pct_fuel")/100});
+  }
+  if(painOn(a,"admin")&&x("admin")>0){const base=x("admin")*52*rate;levers.push({k:"admin",l:"Weniger Handarbeit in der Administration",basis:`${nf(x("admin"))} Std. pro Woche × 52 × ${chf(rate)}`,base,pct:g("pct_admin"),v:base*g("pct_admin")/100})}
+  if(painOn(a,"verspaetung")&&x("verspaetung")>0){const base=x("verspaetung")*52*(3/60)*rate;levers.push({k:"calls",l:"Weniger Rückfragen nach Fahrzeugen",basis:`${nf(x("verspaetung"))} Rückfragen pro Woche × 3 Min. × 52 × ${chf(rate)} pro Std.`,base,pct:g("pct_calls"),v:base*g("pct_calls")/100})}
+  if(painOn(a,"ausfall")&&x("ausfall")>0){const base=x("ausfall")*g("ausfallkosten");levers.push({k:"ausfall",l:"Weniger unerwartete Ausfälle",basis:`${nf(x("ausfall"))} Ausfälle pro Jahr × ${chf(g("ausfallkosten"))}`,base,pct:g("pct_ausfall"),v:base*g("pct_ausfall")/100})}
+  if(painOn(a,"werkstatt")&&x("werkstatt")>0&&road>0){const base=x("werkstatt")*road;levers.push({k:"werkstatt",l:"Besser vergleichbare Werkstattofferten",basis:`${nf(road)} Fahrzeuge × ${chf(x("werkstatt"))} pro Jahr`,base,pct:g("pct_werkstatt"),v:base*g("pct_werkstatt")/100})}
+  const save=levers.reduce((s,l)=>s+l.v,0);
+  const perDay=pInt*12/365;
+  return {road,other,total,nInt,nCheck,nSrv,pInt,pSrv,monthly,yearCost,enterprise,act,levers,save,net:save-yearCost,perDay,ausfallkosten:g("ausfallkosten")};
+}
+/* Fit score out of 100. Unknown counts as 0. Weights are a starting point; the stats view shows how well they separate won from lost. */
+function scoreParts(a,c){
+  const A=a.answers||{}, P=a.pains||{};
+  const n=c.total;
+  const parts=[];
+  parts.push({l:"Flottengrösse",max:20,v:(n>=5&&n<=200)?20:((n>=3&&n<=300)?8:0)});
+  let pv=0; PAINS.forEach(p=>{const s=P[p.k];if(s&&s.on) pv+=(s.sev||2)*2+(num(s.x)>0||has(s.n)?2:0)});
+  parts.push({l:"Themen mit Gewicht",max:25,v:Math.min(25,pv)});
+  const aus=Array.isArray(A.ausloeser)?A.ausloeser.filter(x=>x!==AUSLOESER_NONE):[];
+  parts.push({l:"Konkreter Anlass",max:15,v:aus.length?15:0});
+  parts.push({l:"Entscheider",max:10,v:({"Sitzt im Gespräch":10,"Weitere Person":5,"Gremium oder VR":4})[A.entscheider]||0});
+  parts.push({l:"Startzeitpunkt",max:10,v:({"Sofort":10,"In 1 bis 3 Monaten":7,"Später":2})[A.start]||0});
+  parts.push({l:"Kein laufender Vertrag",max:10,v:A.tele==="Keine"?10:(A.tele==="Ja"&&has(A.vertrag_bis)?5:0)});
+  parts.push({l:"Interner Treiber",max:5,v:has(A.champion)?5:0});
+  parts.push({l:"Kosten oder Budget bekannt",max:5,v:(has(A.kosten_heute)||has(A.budget))?5:0});
+  return parts;
+}
+function score(a,c){return Math.min(100,Math.round(scoreParts(a,c||calc(a)).reduce((s,p)=>s+p.v,0)))}
+function fitLabel(s){return s>=70?["Starker Fit","good"]:s>=45?["Mittlerer Fit","warn"]:["Schwacher Fit","bad"]}
+function openPoints(a,c){
+  const A=a.answers||{}, P=a.pains||{}, out=[];
+  const add=(ok,l)=>out.push({ok,l});
+  add(has(A.firma),"Firma");
+  add(has(A.branche),"Branche");
+  add(has(A.ausloeser)||has(A.anlass_text),"Anlass für das Gespräch");
+  const on=PAINS.filter(p=>P[p.k]&&P[p.k].on);
+  add(on.length>0,"Mindestens ein Thema");
+  on.filter(p=>p.x&&["ausfall","admin","verspaetung","werkstatt","treibstoff"].includes(p.k)).forEach(p=>add(num(P[p.k].x)>0,`Zahl zu «${p.l}»`));
+  add(c.total>0,"Anzahl Fahrzeuge");
+  if(c.road>0) add(has(A.fz_vor2008),"Fahrzeuge vor 2008");
+  add(has(A.nutzung),"Einsatz der Fahrzeuge");
+  add(has(A.ziel),"Ziel des Kunden");
+  add(has(A.entscheider),"Wer entscheidet");
+  add(has(A.tele),"Bestehendes System");
+  add(has(A.start),"Startzeitpunkt");
+  add(has(A.naechster)&&has(A.naechster_datum),"Nächster Schritt mit Datum");
+  return out;
+}
+function proposalGaps(a,c){
+  const A=a.answers||{}, g=[];
+  if(!has(A.aktivierung)) g.push("Aktivierungsgebühr fehlt. Im Vorschlag steht sonst «gemäss Offerte».");
+  if(!has(A.laufzeit)) g.push("Vertragsdauer fehlt.");
+  if(!has(A.kuendigung)) g.push("Kündigungsfrist fehlt.");
+  if(!has(A.rep_name)) g.push("Ihr Name als Kontakt fehlt.");
+  if(c.nCheck>0) g.push(`${nf(c.nCheck)} ${c.nCheck===1?"Fahrzeug steht":"Fahrzeuge stehen"} als «zu prüfen» im Angebot (Lastwagen oder älter als 2008). Nach der Prüfung unter Angebot eintragen.`);
+  if(A.show_calc!=="Nein"&&c.levers.length&&c.net<0) g.push("Das Rechenbeispiel deckt die Kosten nicht. Der Vorschlag zeigt deshalb keine Differenz, sondern was EasyRep pro Fahrzeug und Tag kostet.");
+  return g;
+}
+function sectionState(a,id){
+  const A=a.answers||{};
+  if(id==="themen"){return PAINS.some(p=>painOn(a,p.k))?"ok":""}
+  if(id==="angebot"){return proposalGaps(a,calc(a)).length===0?"ok":"part"}
+  const sec=SECTIONS.find(s=>s.id===id);
+  const keys=sec.fields.filter(f=>f.k&&!f.o_&&!f.show).map(f=>f.k);
+  const filled=keys.filter(k=>has(A[k])).length;
+  if(!keys.length) return "";
+  return filled===keys.length?"ok":filled>0?"part":"";
+}
+function dueState(a){
+  const d=a.answers&&a.answers.naechster_datum;const st=a.meta&&a.meta.status;
+  if(!has(d)||st==="Gewonnen"||st==="Verloren") return "";
+  const t=isoToday();
+  return d<t?"overdue":d===t?"today":"";
+}
+
+/* ---------- storage: field-level saves, retry, local backup ---------- */
+let DB=null, USER=null, SAMPLE=null, DOWNLOADS=null, MY_ID=null, CAN_WRITE=true, IS_ADMIN=true;
+const SESSION=Math.random().toString(36).slice(2,10);
+const store={items:new Map(), ready:false, mode:"local", names:{}};
+let cur=null, pending={}, saveChain=Promise.resolve(), saveTimer=null, retryTimer=null, retryDelay=0, remoteNewer=null, pendingRoute=false, queueFlushed=false;
+let listFilter={who:"alle",status:"offen"};
+const LS_KEY="easyrep-bedarf-v1", LS_REP="easyrep-bedarf-rep", LS_QUEUE="easyrep-bedarf-queue", LS_FILTER="easyrep-bedarf-filter";
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function isDirty(){return Object.keys(pending).length>0}
+listFilter=Object.assign(listFilter,lsGet(LS_FILTER,{}));
+
+/* Browser-only build: no server. Files are saved through a normal browser download. */
+const browserDownloads={save:async({filename,data})=>{
+  const blob=data instanceof Blob?data:new Blob([data],{type:/\.html$/.test(filename)?"text/html":/\.json$/.test(filename)?"application/json":/\.csv$/.test(filename)?"text/csv":"application/octet-stream"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);return {status:"saved"};
+}};
+function loadLocal(){store.items.clear();const m=lsGet(LS_KEY,{});Object.values(m).forEach(it=>{if(it&&it.id)store.items.set(it.id,it)})}
+window.addEventListener("storage",e=>{if(e.key===LS_KEY){loadLocal();if(view==="list")renderList();else if(view==="stats")renderStats()}});
+async function initCaps(){
+  DOWNLOADS=browserDownloads;
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  if(USER){
+    try{MY_ID=await USER.id()}catch(e){}
+    try{const c=await USER.can("data.write");if(c===false)CAN_WRITE=false}catch(e){}
+    try{IS_ADMIN=!!(await USER.canEdit())||!!(await USER.isOwner())}catch(e){IS_ADMIN=false}
+  }
+  if(DB){store.mode="db";subscribe()}
+  else{
+    store.mode="local";
+    loadLocal();
+    store.ready=true;
+  }
+  route();
+}
+function subscribe(){
+  const timer=setTimeout(()=>{if(!store.ready){setBanner(`<div class="banner"><span>Die gemeinsame Ablage antwortet noch nicht. Die Liste kann unvollständig sein.</span></div>`)}},10000);
+  DB.collection("analyses").onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){clearTimeout(timer);if(!CAN_WRITE)setBanner(`<div class="banner"><span>Sie können Analysen ansehen, aber nicht ändern.</span></div>`);else if(!remoteNewer)setBanner("")}
+    store.items.clear();
+    snap.docs.forEach(d=>{const v=d.data();if(v)store.items.set(d.id,Object.assign({},clone(v),{id:d.id}))});
+    const first=!store.ready;
+    store.ready=true;
+    resolveNames();
+    if(first&&!snap.metadata.fromCache) flushQueue();
+    if(cur&&store.items.has(cur.id)){
+      const r=store.items.get(cur.id);
+      if((r.updatedAt||0)>(cur.updatedAt||0)&&r.updatedSession!==SESSION){remoteNewer=r;showRemoteBanner()}
+    }
+    if(pendingRoute){pendingRoute=false;route(true)}
+    else if(view==="list") renderList();
+    else if(view==="stats") renderStats();
+  },err=>{clearTimeout(timer);store.ready=true;setBanner(`<div class="banner"><span>Die Ablage ist nicht erreichbar. Ihre Eingaben werden in diesem Browser zwischengespeichert und später übertragen.</span></div>`);if(pendingRoute){pendingRoute=false;route(true)}else if(view==="list")renderList()});
+}
+async function resolveNames(){
+  if(!USER||typeof USER.profiles!=="function")return;
+  const ids=[...new Set([...store.items.values()].flatMap(i=>[i.createdBy,i.updatedBy,i.meta&&i.meta.owner]).filter(Boolean))];
+  if(!ids.length)return;
+  try{const ps=await USER.profiles(ids);ids.forEach(id=>{store.names[id]=(ps[id]&&ps[id].name)||""});if(view==="list")renderList()}catch(e){}
+}
+function setBanner(h){$("#banner").innerHTML=h}
+function showRemoteBanner(){
+  setBanner(`<div class="banner"><span>Diese Analyse wurde auf einem anderen Gerät oder von jemand anderem geändert.</span><button class="link" id="loadremote">Neuste Version laden</button></div>`);
+  $("#loadremote").onclick=loadRemote;
+}
+async function loadRemote(){
+  const id=cur.id;
+  await flushNow();
+  await saveChain;
+  try{
+    const d=await DB.collection("analyses").doc(id).get();
+    if(d.exists){cur=Object.assign({},clone(d.data()),{id});pending={};clearQueue(id)}
+  }catch(e){}
+  remoteNewer=null;setBanner("");route(true);
+}
+function setSaveState(t){$("#savestate").textContent=t}
+/* Every edit marks a path; only marked paths are written (update merges), so two people editing different fields don't overwrite each other. */
+function touch(path){
+  if(!CAN_WRITE){setSaveState("Nur Lesen");return}
+  setPath(pending,path,clone(getPath(cur,path)??""));
+  backupQueue();
+  setSaveState("Ungespeichert");
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(flushNow,900);
+}
+function backupQueue(){if(!cur)return;const q=lsGet(LS_QUEUE,{});q[cur.id]={patch:pending,full:cur,at:Date.now()};lsSet(LS_QUEUE,q)}
+function clearQueue(id){const q=lsGet(LS_QUEUE,{});if(q[id]){delete q[id];lsSet(LS_QUEUE,q)}}
+function flushNow(){
+  clearTimeout(saveTimer);
+  if(!cur||!isDirty()) return saveChain;
+  const obj=cur, patch=pending; pending={};
+  saveChain=saveChain.then(()=>saveDoc(obj,patch));
+  return saveChain;
+}
+async function saveDoc(obj,patch){
+  const id=obj.id, now=Date.now();
+  const stamp={updatedAt:now,updatedBy:MY_ID||null,updatedSession:SESSION};
+  const isNew=!store.items.has(id);
+  Object.assign(obj,stamp);
+  if(!obj.createdAt){obj.createdAt=now;obj.createdBy=MY_ID||null}
+  if(!obj.meta) obj.meta={};
+  if(!obj.meta.owner&&obj.createdBy) obj.meta.owner=obj.createdBy;
+  const full=clone(obj);delete full.id;
+  setSaveState("Speichert …");
+  try{
+    if(store.mode==="db"){
+      const ref=DB.collection("analyses").doc(id);
+      if(isNew) await ref.set(full);
+      else{
+        try{await ref.update(Object.assign({},patch,stamp))}
+        catch(e){if(e&&e.code==="invalid_argument") await ref.set(full); else throw e}
+      }
+    }else{const m=lsGet(LS_KEY,{});m[id]=Object.assign({},full,{id});lsSet(LS_KEY,m)}
+    store.items.set(id,Object.assign({},full,{id}));
+    retryDelay=0;
+    if(cur&&cur.id===id){if(!isDirty()){clearQueue(id);setSaveState("Gespeichert")}else backupQueue()}
+    else{clearQueue(id);if(!cur)setSaveState("")}
+  }catch(e){
+    if(cur&&cur.id===id){pending=deepMerge(patch,pending);backupQueue()}
+    else{const q=lsGet(LS_QUEUE,{});q[id]={patch:deepMerge(patch,(q[id]&&q[id].patch)||{}),full:obj,at:now};lsSet(LS_QUEUE,q)}
+    if(e&&e.code==="invalid_argument"){CAN_WRITE=false;setSaveState("Nur Lesen");setBanner(`<div class="banner"><span>Speichern ist für Sie nicht freigegeben. Bitten Sie den Owner um Zugriff als Contributor. Ihre Eingaben sind in diesem Browser gesichert.</span></div>`);return}
+    if(e&&e.code==="quota_exceeded"){setSaveState("Nicht gespeichert");toast("Die Ablage ist voll. Alte Analysen löschen, dann erneut versuchen.");return}
+    retryDelay=Math.min(60000,retryDelay?retryDelay*2:4000);
+    setSaveState("Offline, wird erneut gespeichert");
+    clearTimeout(retryTimer);retryTimer=setTimeout(flushNow,retryDelay);
+  }
+}
+/* Edits that never reached the store (closed tab, no reception) are sent on the next visit. */
+async function flushQueue(){
+  if(queueFlushed||!CAN_WRITE)return;queueFlushed=true;
+  const q=lsGet(LS_QUEUE,{});
+  for(const [id,entry] of Object.entries(q)){
+    if(cur&&cur.id===id) continue;
+    const obj=store.items.has(id)?deepMerge(store.items.get(id),entry.patch||{}):Object.assign({},entry.full,{id});
+    obj.id=id;
+    await (saveChain=saveChain.then(()=>saveDoc(obj,entry.patch||{})));
+  }
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushNow()});
+window.addEventListener("pagehide",()=>{backupQueue();flushNow()});
+function canDelete(a){
+  if(!CAN_WRITE) return false;
+  if(!store.items.has(a.id)) return false;
+  if(store.mode==="local"||IS_ADMIN) return true;
+  return !!MY_ID&&(a.createdBy===MY_ID||(a.meta&&a.meta.owner===MY_ID));
+}
+async function removeAnalysis(id){
+  try{
+    if(store.mode==="db") await DB.collection("analyses").doc(id).delete();
+    else{const m=lsGet(LS_KEY,{});delete m[id];lsSet(LS_KEY,m)}
+    store.items.delete(id);clearQueue(id);pending={};cur=null;toast("Analyse gelöscht");location.hash="liste";
+  }catch(e){toast("Löschen hat nicht geklappt. Prüfen Sie die Verbindung und versuchen Sie es nochmals.")}
+}
+
+/* ---------- routing ---------- */
+let view="list", tab="gespraech";
+window.addEventListener("hashchange",()=>route());
+function route(force){
+  const h=location.hash.replace("#","");
+  const m=h.match(/^(a|v)-([A-Za-z0-9]+)$/);
+  $("#minibar").classList.add("hidden");
+  if(m){
+    const id=m[2];
+    if(!cur||cur.id!==id||force){
+      if(cur&&cur.id!==id) flushNow();
+      const it=store.items.get(id);
+      const q=lsGet(LS_QUEUE,{})[id];
+      if(cur&&cur.id===id&&force&&!it){}
+      else if(it){cur=clone(it);if(q&&q.patch){cur=deepMerge(cur,q.patch);pending=clone(q.patch)}else pending={}}
+      else if(cur&&cur.id===id){}
+      else if(q&&q.full){cur=clone(q.full);cur.id=id;pending=clone(q.patch||{})}
+      else if(!store.ready){view="loading";pendingRoute=true;$("#app").innerHTML=`<p class="note">Lädt …</p>`;return}
+      else{view="missing";$("#app").innerHTML=`<div class="empty"><h2>Analyse nicht gefunden</h2><p>Sie wurde gelöscht oder ist für Sie nicht sichtbar.</p><a class="btn" href="#liste">Zur Liste</a></div>`;return}
+      if(!cur.answers)cur.answers={};if(!cur.pains)cur.pains={};if(!cur.meta)cur.meta={status:"Entwurf"};
+      setSaveState(isDirty()?"Ungespeichert":(cur.updatedAt?"Gespeichert":""));
+      if(isDirty()) flushNow();
+    }
+    const newTab=m[1]==="v"?"vorschlag":"gespraech";
+    const sameDoc=view==="edit";
+    view="edit";tab=newTab;renderEditor();
+    if(!sameDoc) window.scrollTo(0,0);
+  }else{
+    if(cur) flushNow();
+    cur=null;pending={};setSaveState("");
+    if(h==="auswertung"){if(!store.ready){pendingRoute=true;view="loading";$("#app").innerHTML=`<p class="note">Lädt …</p>`;return}view="stats";renderStats()}
+    else{view="list";renderList()}
+    window.scrollTo(0,0);
+  }
+}
+
+/* ---------- list view ---------- */
+const STATUS_TONE={"Entwurf":"neutral","Gespräch geführt":"warn","Vorschlag gesendet":"blue","Gewonnen":"good","Verloren":"bad"};
+function statusPill(s){return `<span class="pill ${STATUS_TONE[s]||"neutral"}">${esc(s||"Entwurf")}</span>`}
+function itemValue(i){return (i.meta&&has(i.meta.wonMonthly))?num(i.meta.wonMonthly):calc(i).monthly}
+function renderList(){
+  if(view!=="list")return;
+  const all=[...store.items.values()];
+  const st=i=>(i.meta&&i.meta.status)||"Entwurf";
+  const mine=i=>MY_ID&&((i.meta&&i.meta.owner)===MY_ID||i.createdBy===MY_ID);
+  const due=all.filter(i=>dueState(i)).length;
+  let items=all.filter(i=>store.mode==="db"&&listFilter.who==="meine"?mine(i):true);
+  if(listFilter.status==="offen") items=items.filter(i=>!["Gewonnen","Verloren"].includes(st(i)));
+  else if(listFilter.status==="faellig") items=items.filter(i=>dueState(i));
+  else if(listFilter.status!=="alle") items=items.filter(i=>st(i)===listFilter.status);
+  items.sort((a,b)=>{const da=dueState(a)?0:1,db=dueState(b)?0:1;return da-db||(b.updatedAt||0)-(a.updatedAt||0)});
+  const active=all.filter(i=>["Gespräch geführt","Vorschlag gesendet"].includes(st(i)));
+  const pipeline=active.reduce((s,i)=>s+calc(i).monthly,0);
+  const won=all.filter(i=>st(i)==="Gewonnen").reduce((s,i)=>s+itemValue(i),0);
+  const fbtn=(grp,v,l)=>`<button type="button" class="chip" data-f="${grp}" data-v="${v}" aria-pressed="${listFilter[grp]===v}">${esc(l)}</button>`;
+  $("#app").innerHTML=`
+  <section class="hero">
+    <div><h1>Bedarfsanalyse</h1><p>Ein Gespräch, immer dieselben Fragen, und am Ende ein Vorschlag, der genau zur Flotte des Kunden passt.</p></div>
+    <div class="herobtns"><button class="btn" id="newbtn" ${CAN_WRITE?"":"disabled"}>Neue Analyse</button><a class="link" href="#auswertung">Auswertung</a></div>
+  </section>
+  <div class="stats">
+    <div class="stat"><b class="num">${active.length}</b><span>In Arbeit</span></div>
+    <div class="stat"><b class="num">${chf(pipeline)}</b><span>Pipeline pro Monat</span></div>
+    <div class="stat"><b class="num">${chf(won)}</b><span>Gewonnen pro Monat</span></div>
+    <div class="stat${due?" due":""}"><b class="num">${due}</b><span>Nächste Schritte fällig</span></div>
+  </div>
+  <div class="filters">
+    ${store.mode==="db"?`<div class="chips">${fbtn("who","alle","Alle")}${fbtn("who","meine","Meine")}</div>`:""}
+    <div class="chips">${fbtn("status","offen","Offen")}${fbtn("status","faellig","Fällig")}${STATUSES.map(s=>fbtn("status",s,s)).join("")}${fbtn("status","alle","Alle Status")}</div>
+    ${DOWNLOADS&&all.length?`<button class="link" id="csvbtn">Als CSV exportieren</button>`:""}
+  </div>
+  ${backupBar(all.length)}
+  ${!store.ready?`<p class="note">Lädt …</p>`:items.length?`
+  <div class="rows">
+    <div class="row head"><span>Firma</span><span>Status</span><span class="c-n">Fahrzeuge</span><span>Fit</span><span class="c-chf">Pro Monat</span><span class="c-by">Nächster Schritt</span></div>
+    ${items.map(i=>{const c=calc(i),s=score(i,c),[,fc]=fitLabel(s);const A=i.answers||{};const du=dueState(i);
+      const next=has(A.naechster)?`${A.naechster}${has(A.naechster_datum)?", "+fmtDate(A.naechster_datum):""}`:"Noch offen";
+      const owner=store.names[(i.meta&&i.meta.owner)||i.createdBy]||"";
+      return `<a class="row" href="#a-${esc(i.id)}"><span><span class="firm">${esc(A.firma||"Ohne Namen")}</span><br><span class="sub">${esc([A.branche,A.ort,owner].filter(Boolean).join(", ")||"Noch keine Angaben")}</span></span><span>${statusPill(st(i))}</span><span class="c-n num">${nf(c.total)}</span><span><span class="pill ${fc} num">${s}</span></span><span class="c-chf num">${chf(itemValue(i))}</span><span class="c-by sub">${du?`<span class="pill ${du==="overdue"?"bad":"warn"}">${du==="overdue"?"Überfällig":"Heute"}</span> `:""}${esc(next)}</span></a>`}).join("")}
+  </div>`:`<div class="empty"><h2>${all.length?"Keine Analysen in diesem Filter":"Noch keine Analysen"}</h2><p>${all.length?"Wählen Sie oben einen anderen Filter.":"Starten Sie mit «Neue Analyse» und gehen Sie die Fragen im Gespräch von oben nach unten durch."}</p>${all.length?"":`<p style="margin:0"><button class="link" id="examplebtn">Beispiel laden</button> zeigt eine ausgefüllte Analyse mit Vorschlag.</p>`}</div>`}`;
+  const nb=$("#newbtn"); if(nb) nb.onclick=newAnalysis;
+  $$(".filters .chip").forEach(b=>b.onclick=()=>{listFilter[b.dataset.f]=b.dataset.v;lsSet(LS_FILTER,listFilter);renderList()});
+  const cb=$("#csvbtn"); if(cb) cb.onclick=exportCsv;
+  const bb=$("#backupbtn"); if(bb) bb.onclick=exportBackup;
+  const ib=$("#importfile"); if(ib) ib.onchange=importBackup;
+  const eb=$("#examplebtn"); if(eb) eb.onclick=loadExample;
+}
+/* Everything lives in this browser only. The backup file is the safety net and the way to hand analyses to a colleague. */
+const LS_BACKUP="easyrep-bedarf-lastbackup";
+function backupBar(n){
+  const last=lsGet(LS_BACKUP,0);
+  const old=n>0&&(!last||Date.now()-last>7*86400000);
+  return `<div class="backupbar${old?" warn":""}"><span>Ihre Analysen sind nur in diesem Browser gespeichert. ${last?`Letzte Sicherung: ${esc(fmtDate(last))}.`:n?"Noch keine Sicherung.":""}</span><span class="bbtns">${n?`<button class="link" id="backupbtn">Sicherung speichern</button>`:""}<label class="link" for="importfile">Datei laden</label><input type="file" id="importfile" accept=".json,application/json" class="visually-hidden"></span></div>`;
+}
+async function exportBackup(){
+  const data={app:"easyrep-bedarfsanalyse",version:1,exportedAt:new Date().toISOString(),analyses:[...store.items.values()]};
+  await DOWNLOADS.save({filename:`EasyRep Bedarfsanalysen Sicherung ${isoToday()}.json`,data:JSON.stringify(data,null,1)});
+  lsSet(LS_BACKUP,Date.now());renderList();toast("Sicherung gespeichert. Bewahren Sie die Datei gut auf.");
+}
+async function exportOne(a){
+  const data={app:"easyrep-bedarfsanalyse",version:1,exportedAt:new Date().toISOString(),analyses:[a]};
+  await DOWNLOADS.save({filename:`EasyRep Analyse ${((a.answers&&a.answers.firma)||"Kunde").replace(/[^\p{L}\p{N} _.-]/gu,"").trim()}.json`,data:JSON.stringify(data,null,1)});
+  toast("Datei gespeichert. Sie können sie einer Kollegin oder einem Kollegen schicken.");
+}
+/* Import merges: unknown analyses are added, known ones are replaced only if the file has the newer version. */
+async function importBackup(e){
+  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
+  try{
+    const parsed=JSON.parse(await f.text());
+    const list=Array.isArray(parsed)?parsed:(parsed&&Array.isArray(parsed.analyses)?parsed.analyses:[]);
+    const m=lsGet(LS_KEY,{});let added=0,updated=0,skipped=0;
+    list.forEach(it=>{
+      if(!it||typeof it!=="object"||!/^[A-Za-z0-9]{4,40}$/.test(String(it.id||""))||typeof it.answers!=="object"){skipped++;return}
+      const ex=m[it.id];
+      if(!ex){m[it.id]=it;added++}
+      else if((it.updatedAt||0)>(ex.updatedAt||0)){m[it.id]=it;updated++}
+      else skipped++;
+    });
+    lsSet(LS_KEY,m);loadLocal();renderList();
+    toast(`${added} neu, ${updated} aktualisiert${skipped?`, ${skipped} unverändert`:""}.`);
+  }catch(err){toast("Die Datei konnte nicht gelesen werden. Wählen Sie eine Sicherung aus diesem Tool.")}
+}
+function loadExample(){
+  const ex=clone(EXAMPLE);ex.id="beispiel"+Date.now().toString(36);ex.createdAt=ex.updatedAt=Date.now();ex.meta.history=[{status:ex.meta.status,at:Date.now()}];
+  const m=lsGet(LS_KEY,{});m[ex.id]=ex;lsSet(LS_KEY,m);loadLocal();location.hash="a-"+ex.id;
+}
+function newAnalysis(){
+  const rep=lsGet(LS_REP,{});
+  cur={id:newId(),answers:{show_calc:"Ja",rep_name:rep.rep_name||"",rep_mail:rep.rep_mail||"",rep_tel:rep.rep_tel||""},pains:{},meta:{status:"Entwurf",intro:"",owner:MY_ID||null,history:[{status:"Entwurf",at:Date.now(),by:MY_ID||null}]}};
+  pending={};
+  location.hash="a-"+cur.id;
+}
+async function exportCsv(){
+  const head=["Firma","Ansprechperson","Branche","Ort","Status","Fit","Fahrzeuge","CHF pro Monat","Themen","Anlass","Nächster Schritt","Datum","Verlustgrund","Verantwortlich","Erstellt","Geändert"];
+  const q=v=>{const s=String(v??"");return /[;"\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};
+  const rows=[...store.items.values()].map(i=>{const A=i.answers||{},c=calc(i),m=i.meta||{};return [A.firma,A.kontakt,A.branche,A.ort,m.status||"Entwurf",score(i,c),c.total,Math.round(itemValue(i)),PAINS.filter(p=>painOn(i,p.k)).map(p=>p.l).join(", "),(Array.isArray(A.ausloeser)?A.ausloeser:[]).join(", "),A.naechster,A.naechster_datum,m.lost?[m.lost.grund,m.lost.text].filter(Boolean).join(": "):"",store.names[m.owner||i.createdBy]||"",i.createdAt?new Date(i.createdAt).toISOString().slice(0,10):"",i.updatedAt?new Date(i.updatedAt).toISOString().slice(0,10):""]});
+  const csv="﻿"+[head,...rows].map(r=>r.map(q).join(";")).join("\r\n");
+  try{await DOWNLOADS.save({filename:`EasyRep Bedarfsanalysen ${isoToday()}.csv`,data:csv});toast("CSV gespeichert")}
+  catch(e){if(e&&e.code!=="declined")toast("Export hat nicht geklappt. Bitte nochmals versuchen.")}
+}
+
+/* ---------- stats view: learning which topics and industries close ---------- */
+function statsData(){
+  const all=[...store.items.values()];
+  const st=i=>(i.meta&&i.meta.status)||"Entwurf";
+  const closed=all.filter(i=>["Gewonnen","Verloren"].includes(st(i)));
+  const won=closed.filter(i=>st(i)==="Gewonnen");
+  const rate=(w,n)=>n?Math.round(w/n*100):null;
+  const group=(keyFn)=>{const m=new Map();closed.forEach(i=>{[].concat(keyFn(i)).filter(Boolean).forEach(k=>{const g=m.get(k)||{k,n:0,w:0};g.n++;if(st(i)==="Gewonnen")g.w++;m.set(k,g)})});return [...m.values()].map(g=>Object.assign(g,{r:rate(g.w,g.n)})).sort((a,b)=>b.n-a.n)};
+  const avg=a=>a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length):null;
+  const days=won.map(i=>{const h=(i.meta&&i.meta.history)||[];const w=h.find(x=>x.status==="Gewonnen");return w&&i.createdAt?Math.max(0,Math.round((w.at-i.createdAt)/86400000)):null}).filter(x=>x!==null);
+  const lost={};closed.filter(i=>st(i)==="Verloren").forEach(i=>{const g=(i.meta&&i.meta.lost&&i.meta.lost.grund)||"Ohne Grund";lost[g]=(lost[g]||0)+1});
+  return {
+    total:all.length,closed:closed.length,won:won.length,rate:rate(won.length,closed.length),
+    byIndustry:group(i=>(i.answers||{}).branche||"Ohne Branche"),
+    byPain:group(i=>PAINS.filter(p=>painOn(i,p.k)).map(p=>p.l)),
+    byTrigger:group(i=>{const a=(i.answers||{}).ausloeser;return Array.isArray(a)&&a.length?a:["Kein Anlass erfasst"]}),
+    bySource:group(i=>(i.answers||{}).quelle||"Quelle nicht erfasst"),
+    scoreWon:avg(won.map(i=>score(i))),scoreLost:avg(closed.filter(i=>st(i)==="Verloren").map(i=>score(i))),
+    daysToWin:days.length?days.sort((a,b)=>a-b)[Math.floor(days.length/2)]:null,
+    lost
+  };
+}
+function renderStats(){
+  if(view!=="stats")return;
+  const d=statsData();
+  const table=(title,rows)=>`<div class="card ice"><h3>${esc(title)}</h3>${rows.length?`<div class="stbl">${rows.map(r=>`<span>${esc(r.k)}</span><span class="num">${r.w} von ${r.n}</span><span class="num"><b>${r.r}%</b></span><span class="bar2"><i style="width:${r.r}%"></i></span>`).join("")}</div>`:`<p class="note" style="margin:0">Noch keine abgeschlossenen Analysen.</p>`}</div>`;
+  $("#app").innerHTML=`
+  <div class="ehead"><div><a class="link" href="#liste">Alle Analysen</a><h1>Auswertung</h1><p class="lead" style="margin:8px 0 0;max-width:62ch">Was gewinnt und was verliert. Zählt nur Analysen mit Status Gewonnen oder Verloren. Ab etwa zehn abgeschlossenen Analysen werden die Zahlen aussagekräftig.</p></div></div>
+  <div class="stats">
+    <div class="stat"><b class="num">${d.closed}</b><span>Abgeschlossen</span></div>
+    <div class="stat"><b class="num">${d.rate===null?"–":d.rate+"%"}</b><span>Abschlussquote</span></div>
+    <div class="stat"><b class="num">${d.scoreWon??"–"} / ${d.scoreLost??"–"}</b><span>Fit gewonnen / verloren</span></div>
+    <div class="stat"><b class="num">${d.daysToWin===null?"–":d.daysToWin+" T."}</b><span>Bis zum Abschluss (Median)</span></div>
+  </div>
+  <div class="statgrid">
+    ${table("Nach Branche",d.byIndustry)}
+    ${table("Nach Thema",d.byPain)}
+    ${table("Nach Anlass",d.byTrigger)}
+    ${table("Nach Quelle",d.bySource)}
+    <div class="card ice"><h3>Verlustgründe</h3>${Object.keys(d.lost).length?`<div class="kv num">${Object.entries(d.lost).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span>${esc(k)}</span><b>${v}</b>`).join("")}</div>`:`<p class="note" style="margin:0">Noch keine verlorenen Analysen.</p>`}</div>
+    ${SAMPLE?`<div class="card ice"><h3>Was daraus folgt</h3><p class="note" style="margin:0 0 12px">Claude liest die Zahlen oben und schlägt vor, welche Branchen, Themen und Fragen Vorrang haben sollten.</p><div id="stat-ai" class="aitext"></div><button class="btn" id="statai" ${d.closed<3?"disabled":""}>Mit Claude auswerten</button>${d.closed<3?`<p class="note" style="margin:8px 0 0">Ab drei abgeschlossenen Analysen möglich.</p>`:""}</div>`:""}
+  </div>`;
+  const b=$("#statai");if(b)b.onclick=async()=>{
+    b.disabled=true;b.textContent="Claude liest …";
+    const prompt=`Du hilfst dem Vertrieb der EasyRep AG (Flottensoftware für Schweizer KMU) aus seinen eigenen Abschlusszahlen zu lernen.
+Schreibe auf Deutsch für die Schweiz ("ss" statt "ß"), ohne Gedankenstriche, kurz und konkret, höchstens 8 Punkte als einfache Zeilen, jede mit "- " beginnend.
+Sage, welche Branchen, Themen, Anlässe und Quellen Vorrang haben sollten, welche Fragen im Gespräch mehr Gewicht brauchen, und ob der Fit-Score gewonnene von verlorenen Analysen trennt.
+Nenne deutlich, wo die Zahlen zu klein für einen Schluss sind. Erfinde keine Zahlen.
+
+Daten (JSON):
+${JSON.stringify(d)}`;
+    try{const r=await SAMPLE(prompt,{modelTier:"default",onText:({text})=>{$("#stat-ai").textContent=clean(text)}});$("#stat-ai").textContent=clean(r.text).trim()}
+    catch(e){toast(e&&e.code==="rate_limited"?"Claude ist gerade ausgelastet. Bitte kurz warten.":"Claude konnte die Auswertung nicht schreiben.")}
+    finally{b.disabled=false;b.textContent="Mit Claude auswerten"}
+  };
+}
+
+/* ---------- editor ---------- */
+function fieldHTML(f,A){
+  if(f.h) return `<div class="sub-h">${esc(f.h)}</div>`;
+  const id="f-"+f.k, v=A[f.k], hidden=f.show&&!f.show(A)?" hidden":"", wide=(f.w||f.t==="area"||f.t==="list")?" wide":"";
+  const ask=f.q?`<span class="ask">${esc(f.q)}</span>`:"";
+  if(f.t==="chips"||f.t==="multi"){
+    const sel=f.t==="multi"?(Array.isArray(v)?v:[]):[v];
+    return `<div class="f${wide}${hidden}" data-wrap="${f.k}"><span class="fl" id="l-${f.k}">${esc(f.l)}</span>${ask}<div class="chips" role="group" aria-labelledby="l-${f.k}">${f.o.map(o=>`<button type="button" class="chip" data-k="${f.k}" data-v="${esc(o)}" data-multi="${f.t==="multi"?1:0}" aria-pressed="${sel.includes(o)}">${esc(o)}</button>`).join("")}</div></div>`;
+  }
+  if(f.t==="area") return `<label class="f${wide}${hidden}" for="${id}" data-wrap="${f.k}"><span class="fl">${esc(f.l)}</span>${ask}<textarea id="${id}" data-k="${f.k}" placeholder="${esc(f.ph||"")}">${esc(v||"")}</textarea></label>`;
+  if(f.t==="list") return `<div class="f${wide}${hidden}" data-wrap="${f.k}"><label class="fl" for="${id}">${esc(f.l)}</label>${ask}<textarea id="${id}" data-k="${f.k}" placeholder="Aus Excel einfügen oder Datei laden. Eine Zeile pro Fahrzeug, z. B. VW Crafter, 2019">${esc(v||"")}</textarea><span class="filepick"><label class="link" for="file-${f.k}">Datei laden (Excel, CSV)</label><input type="file" id="file-${f.k}" data-file="${f.k}" accept=".csv,.txt,.xlsx,.xls" class="visually-hidden"></span></div>`;
+  if(f.t==="date") return `<label class="f${wide}${hidden}" for="${id}" data-wrap="${f.k}"><span class="fl">${esc(f.l)}</span>${ask}<input id="${id}" data-k="${f.k}" type="date" value="${esc(v||"")}"></label>`;
+  const inp=`<input id="${id}" data-k="${f.k}" ${f.t==="num"?`data-num="${INT_FIELDS.has(f.k)?"int":"dec"}" inputmode="${INT_FIELDS.has(f.k)?"numeric":"decimal"}"`:""} type="text" value="${esc(v??"")}" placeholder="${esc(f.ph||"")}" autocomplete="off">`;
+  return `<label class="f${wide}${hidden}" for="${id}" data-wrap="${f.k}"><span class="fl">${esc(f.l)}</span>${ask}${f.u?`<span class="unitwrap">${inp}<span>${esc(f.u)}</span></span>`:inp}</label>`;
+}
+function painsHTML(a){
+  const first=new Set(INDUSTRY_FIRST[(a.answers||{}).branche]||[]);
+  return painOrder((a.answers||{}).branche).map(p=>{const s=(a.pains&&a.pains[p.k])||{};const m=painMethod(a,p);return `<div class="pain${s.on?" on":""}" data-painbox="${p.k}">
+    <div class="ph"><div><b>${esc(p.l)}</b>${first.has(p.k)&&!s.on?` <span class="pill neutral" style="font-size:12px;padding:2px 8px">Zuerst fragen</span>`:""}<span class="ask">${esc(p.q)}</span></div><button type="button" class="toggle" data-pain="${p.k}" data-act="on" aria-pressed="${!!s.on}">Trifft zu</button></div>
+    <div class="pb">
+      <div class="prow"><span class="fl" id="ls-${p.k}">Wie stark?</span><div class="chips" role="group" aria-labelledby="ls-${p.k}">${SEV.map(o=>`<button type="button" class="chip" data-pain="${p.k}" data-sev="${o.v}" aria-pressed="${(s.sev||0)===o.v}">${o.l}</button>`).join("")}</div></div>
+      ${p.pl?`<div class="f"><span class="fl" id="lm-${p.k}">Wie läuft das heute?</span><div class="chips" role="group" aria-labelledby="lm-${p.k}">${METHODS.map(o=>`<button type="button" class="chip" data-pain="${p.k}" data-m="${o.v}" aria-pressed="${m===o.v}">${esc(o.l)}</button>`).join("")}</div></div>`:""}
+      ${p.x?`<label class="f" for="px-${p.k}"><span class="fl">${esc(p.x.l)}</span><span class="unitwrap"><input id="px-${p.k}" data-pain="${p.k}" data-px="1" data-num="dec" inputmode="decimal" value="${esc(s.x??"")}" placeholder="Zahl des Kunden"><span>${esc(p.x.u||"")}</span></span></label>`:""}
+      <label class="f" for="pn2-${p.k}"><span class="fl">Was der Kunde dazu sagt</span><span class="ask" style="margin-top:0">Erscheint im Vorschlag. Nur Kundensicht, keine internen Bemerkungen.</span><textarea id="pn2-${p.k}" data-pain="${p.k}" data-pn="1" placeholder="z. B. Unsere Disposition telefoniert jeden Morgen eine Stunde herum.">${esc(s.n||"")}</textarea></label>
+      <div class="chips"><button type="button" class="chip" data-pain="${p.k}" data-verb="1" aria-pressed="${!!s.w}">Wörtliches Zitat</button></div>
+      <p class="sol" style="margin:0"><b>Lösung im Vorschlag: ${esc(p.st)}.</b> ${esc(p.s)}</p>
+    </div></div>`}).join("");
+}
+function sectionFieldsHTML(s,A){
+  const core=s.fields.filter(f=>!f.o_), opt=s.fields.filter(f=>f.o_);
+  const filledOpt=opt.filter(f=>f.k&&has(A[f.k])).length;
+  return `${core.length?`<div class="fields">${core.map(f=>fieldHTML(f,A)).join("")}</div>`:""}
+    ${opt.length?`<details class="more"${filledOpt?" open":""}><summary>Weitere Angaben${filledOpt?` (${filledOpt} erfasst)`:""}</summary><div class="fields">${opt.map(f=>fieldHTML(f,A)).join("")}</div></details>`:""}`;
+}
+function renderEditor(){
+  const A=cur.answers, m=cur.meta||(cur.meta={status:"Entwurf"});
+  const hist=(m.history||[]).slice(-1)[0];
+  $("#app").innerHTML=`
+  <div class="ehead">
+    <div>
+      <a class="link" href="#liste">Alle Analysen</a>
+      <h1 id="etitle">${esc(A.firma||"Neue Analyse")}</h1>
+      <div class="meta">
+        <select class="status" id="status" aria-label="Status" ${CAN_WRITE?"":"disabled"}>${STATUSES.map(s=>`<option ${s===(m.status||"Entwurf")?"selected":""}>${s}</option>`).join("")}</select>
+        ${m.status==="Verloren"&&m.lost?`<span class="note">Grund: ${esc(m.lost.grund||"")}</span>`:""}
+        ${m.status==="Gewonnen"&&has(m.wonMonthly)?`<span class="note">${chf(m.wonMonthly)} pro Monat</span>`:""}
+        ${hist&&hist.at?`<span class="note">seit ${esc(fmtDate(hist.at))}</span>`:""}
+        ${SAMPLE&&CAN_WRITE?`<button class="link" id="notesbtn">Text einfügen und Felder füllen</button>`:""}
+        <button class="link" id="crmbtn">Als Notiz kopieren</button>
+        ${store.items.has(cur.id)?`<button class="link" id="sharebtn">Als Datei weitergeben</button>`:""}
+        ${canDelete(cur)?`<button class="link danger" id="delbtn">Löschen</button>`:""}
+      </div>
+    </div>
+    <div class="seg" role="tablist" aria-label="Ansicht">
+      <button role="tab" id="tab-g" aria-selected="${tab==="gespraech"}">Gespräch</button>
+      <button role="tab" id="tab-v" aria-selected="${tab==="vorschlag"}">Vorschlag</button>
+    </div>
+  </div>
+  <div id="pane"></div>`;
+  $("#tab-g").onclick=()=>{location.hash="a-"+cur.id};
+  $("#tab-v").onclick=()=>{location.hash="v-"+cur.id};
+  $("#status").onchange=e=>changeStatus(e.target.value);
+  const nb=$("#notesbtn"); if(nb) nb.onclick=openNotes;
+  $("#crmbtn").onclick=()=>copyText(crmNote(cur));
+  const sh=$("#sharebtn"); if(sh) sh.onclick=async()=>{await flushNow();exportOne(clone(store.items.get(cur.id)||cur))};
+  const db=$("#delbtn"); if(db) db.onclick=confirmDelete;
+  if(tab==="vorschlag") renderProposalPane(); else renderForm();
+}
+/* Status changes are logged; lost asks for a reason, won for the agreed monthly value. */
+function changeStatus(s){
+  const prev=cur.meta.status||"Entwurf";
+  const commit=(extra)=>{
+    cur.meta.status=s;touch(["meta","status"]);
+    cur.meta.history=(cur.meta.history||[]).concat([{status:s,at:Date.now(),by:MY_ID||null}]);touch(["meta","history"]);
+    if(extra) extra();
+    renderEditor();
+  };
+  if(s==="Verloren"){
+    openModal(`<h2 id="modal-title">Warum verloren?</h2><div class="chips" id="lostchips">${LOST_REASONS.map(r=>`<button type="button" class="chip" data-r="${esc(r)}" aria-pressed="false">${esc(r)}</button>`).join("")}</div><label class="f" for="lost-text"><span class="fl">Was genau?</span><textarea id="lost-text" placeholder="z. B. Entscheid für Anbieter X wegen Preis"></textarea></label><div class="acts"><button class="link" id="mcancel">Abbrechen</button><button class="btn" id="mok">Speichern</button></div>`);
+    let grund="";$$("#lostchips .chip").forEach(b=>b.onclick=()=>{grund=b.dataset.r;$$("#lostchips .chip").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+    $("#mcancel").onclick=()=>{closeModal();$("#status").value=prev};
+    $("#mok").onclick=()=>{if(!grund){toast("Bitte einen Grund wählen.");return}closeModal();commit(()=>{cur.meta.lost={grund,text:$("#lost-text")?$("#lost-text").value:""};touch(["meta","lost"])})};
+    return;
+  }
+  if(s==="Gewonnen"){
+    const c=calc(cur);
+    openModal(`<h2 id="modal-title">Gewonnen</h2><p style="margin:0">Mit welchem Betrag pro Monat wurde abgeschlossen?</p><label class="f" for="won-v"><span class="fl">Betrag pro Monat</span><span class="unitwrap"><input id="won-v" inputmode="decimal" value="${Math.round(c.monthly)}"><span>CHF</span></span></label><div class="acts"><button class="link" id="mcancel">Abbrechen</button><button class="btn" id="mok">Speichern</button></div>`);
+    $("#mcancel").onclick=()=>{closeModal();$("#status").value=prev};
+    $("#mok").onclick=()=>{const v=num($("#won-v").value);closeModal();commit(()=>{cur.meta.wonMonthly=v;touch(["meta","wonMonthly"])})};
+    return;
+  }
+  commit();
+}
+function crmNote(a){
+  const A=a.answers||{},c=calc(a),m=a.meta||{};
+  const pains=PAINS.filter(p=>painOn(a,p.k)).map(p=>{const s=a.pains[p.k];return `- ${p.l} (${({1:"etwas",2:"deutlich",3:"stark"})[s.sev||2]}${num(s.x)>0?", "+s.x+" "+((p.x&&p.x.u)||""):""})${has(s.n)?": "+s.n:""}`});
+  return [
+    `${A.firma||"Ohne Namen"}${A.ort?", "+A.ort:""}`,
+    `Status: ${m.status||"Entwurf"}, Fit ${score(a,c)}`,
+    `Kontakt: ${[A.kontakt,A.rolle].filter(Boolean).join(", ")||"offen"}`,
+    `Branche: ${A.branche||"offen"}`,
+    `Flotte: ${c.total} Fahrzeuge (${int(A.fz_lw)} Lieferwagen, ${int(A.fz_pw)} PW, ${int(A.fz_lkw)} LKW, ${int(A.fz_andere)} Anhänger/Maschinen)`,
+    `Anlass: ${[(Array.isArray(A.ausloeser)?A.ausloeser:[]).join(", "),A.anlass_text].filter(Boolean).join(". ")||"offen"}`,
+    `Themen:`,...(pains.length?pains:["- keine erfasst"]),
+    `Ziel: ${A.ziel||"offen"}`,
+    `Entscheid: ${A.entscheider||"offen"}${A.entscheider_name?" ("+A.entscheider_name+")":""}, Start ${A.start||"offen"}`,
+    `Bestehendes System: ${A.tele||"offen"}${A.tele_anbieter?" ("+A.tele_anbieter+(A.vertrag_bis?", bis "+A.vertrag_bis:"")+")":""}`,
+    `Angebot: ${chf(c.monthly)} pro Monat${c.nCheck?`, dazu ${c.nCheck} zu prüfen`:""}`,
+    `Nächster Schritt: ${A.naechster||"offen"}${A.naechster_datum?", "+fmtDate(A.naechster_datum):""}`,
+    A.notizen?`Notizen: ${A.notizen}`:""
+  ].filter(Boolean).join("\n");
+}
+function renderForm(){
+  const A=cur.answers;
+  $("#pane").innerHTML=`
+  <nav class="secnav" aria-label="Abschnitte">${SECTIONS.map(s=>`<button type="button" data-goto="${s.id}"><span class="dot" data-dot="${s.id}"></span>${esc(s.t)}</button>`).join("")}</nav>
+  <div class="grid">
+    <div id="form">
+      ${SECTIONS.map(s=>`<section class="sec" id="sec-${s.id}">
+        <h2>${esc(s.t)}</h2>
+        <p class="lead">${esc(s.lead||"")}${s.q?`<span class="ask">${esc(s.q)}</span>`:""}</p>
+        ${s.special==="pains"?`<div class="pains" id="painlist">${painsHTML(cur)}</div>`:""}
+        ${sectionFieldsHTML(s,A)}
+      </section>`).join("")}
+    </div>
+    <aside class="aside" id="summary" aria-live="polite"></aside>
+  </div>`;
+  if(!CAN_WRITE) $$("#form input,#form textarea,#form button").forEach(el=>el.disabled=true);
+  $$(".secnav button").forEach(b=>b.onclick=()=>{const el=$("#sec-"+b.dataset.goto);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
+  const form=$("#form");
+  form.addEventListener("input",onInput);
+  form.addEventListener("click",onClick);
+  form.addEventListener("focusout",onBlur);
+  form.addEventListener("change",onFile);
+  $("#minibar").classList.remove("hidden");
+  updatePlaceholders();renderSummary();
+}
+function onInput(e){
+  const t=e.target;
+  if(t.dataset.file) return;
+  if(t.dataset.k){cur.answers[t.dataset.k]=t.value;touch(["answers",t.dataset.k]);if(t.dataset.k==="firma")$("#etitle").textContent=t.value||"Neue Analyse";if(t.dataset.k.startsWith("rep_"))lsSet(LS_REP,{rep_name:cur.answers.rep_name,rep_mail:cur.answers.rep_mail,rep_tel:cur.answers.rep_tel})}
+  else if(t.dataset.pain){const s=cur.pains[t.dataset.pain]||(cur.pains[t.dataset.pain]={});if(t.dataset.px)s.x=t.value;if(t.dataset.pn)s.n=t.value;touch(["pains",t.dataset.pain])}
+  else return;
+  updatePlaceholders();renderSummary();
+}
+/* Vehicle list: CSV/TXT read directly, Excel converted with SheetJS. Stored as text, at most 20'000 characters. */
+async function onFile(e){
+  const t=e.target;if(!t.dataset.file||!t.files||!t.files[0])return;
+  const f=t.files[0],k=t.dataset.file;
+  try{
+    let text="";
+    if(/\.(xlsx|xls)$/i.test(f.name)){
+      await loadScript("vendor/xlsx.full.min.js",()=>window.XLSX);
+      const wb=window.XLSX.read(await f.arrayBuffer(),{type:"array"});
+      text=window.XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]],{FS:", "}).split("\n").filter(l=>l.replace(/[,\s]/g,"")).join("\n");
+    }else text=await f.text();
+    text=text.slice(0,20000);
+    cur.answers[k]=text;touch(["answers",k]);
+    const ta=$("#f-"+k);if(ta)ta.value=text;
+    toast(`${text.split("\n").filter(Boolean).length} Zeilen übernommen`);
+  }catch(err){toast("Die Datei konnte nicht gelesen werden. Kopieren Sie die Zeilen aus Excel ins Feld.")}
+  t.value="";
+}
+/* Numbers are normalized when the field is left, so "25.000" shows as 25000 and the rep sees what is calculated. */
+function onBlur(e){
+  const t=e.target;if(!t.dataset||!t.dataset.num||!has(t.value))return;
+  const v=t.dataset.num==="int"?String(int(t.value)):String(Math.round(num(t.value)*100)/100);
+  if(v===t.value)return;
+  t.value=v;
+  if(t.dataset.k){cur.answers[t.dataset.k]=v;touch(["answers",t.dataset.k])}
+  else if(t.dataset.pain){(cur.pains[t.dataset.pain]||(cur.pains[t.dataset.pain]={})).x=v;touch(["pains",t.dataset.pain])}
+  updatePlaceholders();renderSummary();
+}
+function onClick(e){
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.k){
+    const k=b.dataset.k,v=b.dataset.v;
+    if(b.dataset.multi==="1"){
+      let arr=Array.isArray(cur.answers[k])?cur.answers[k].slice():[];const i=arr.indexOf(v);
+      if(i>=0)arr.splice(i,1);else{arr.push(v);if(k==="ausloeser")arr=v===AUSLOESER_NONE?[v]:arr.filter(x=>x!==AUSLOESER_NONE)}
+      cur.answers[k]=arr;$$(`button[data-k="${k}"]`).forEach(x=>x.setAttribute("aria-pressed",arr.includes(x.dataset.v)));
+    }
+    else{const same=cur.answers[k]===v;cur.answers[k]=same?"":v;$$(`button[data-k="${k}"]`).forEach(x=>x.setAttribute("aria-pressed",!same&&x.dataset.v===v))}
+    touch(["answers",k]);applyShows();
+    if(k==="branche"){$("#painlist").innerHTML=painsHTML(cur)}
+  }else if(b.dataset.pain){
+    const k=b.dataset.pain,s=cur.pains[k]||(cur.pains[k]={});
+    if(b.dataset.act==="on"){s.on=!s.on;if(s.on&&!s.sev)s.sev=2;const box=$(`[data-painbox="${k}"]`);box.classList.toggle("on",s.on);b.setAttribute("aria-pressed",s.on);$$(`button[data-pain="${k}"][data-sev]`).forEach(x=>x.setAttribute("aria-pressed",Number(x.dataset.sev)===s.sev))}
+    else if(b.dataset.sev){s.sev=Number(b.dataset.sev);$$(`button[data-pain="${k}"][data-sev]`).forEach(x=>x.setAttribute("aria-pressed",x===b))}
+    else if(b.dataset.m){s.m=s.m===b.dataset.m?"":b.dataset.m;$$(`button[data-pain="${k}"][data-m]`).forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===s.m))}
+    else if(b.dataset.verb){s.w=!s.w;b.setAttribute("aria-pressed",s.w)}
+    touch(["pains",k]);
+  }else return;
+  renderSummary();
+}
+function applyShows(){SECTIONS.forEach(s=>s.fields.forEach(f=>{if(f.show){const w=$(`[data-wrap="${f.k}"]`);if(w)w.classList.toggle("hidden",!f.show(cur.answers))}}))}
+function updatePlaceholders(){const c=calc(cur);const a=$("#f-n_int"),b=$("#f-n_srv");if(a)a.placeholder=c.nCheck?`${nf(c.nInt)} aus Flotte, dazu ${nf(c.nCheck)} zu prüfen`:`${nf(c.nInt)} aus Flotte`;if(b)b.placeholder=`${nf(c.nSrv)} aus Flotte`}
+function renderSummary(){
+  const c=calc(cur),parts=scoreParts(cur,c),s=score(cur,c),[fl]=fitLabel(s),op=openPoints(cur,c),miss=op.filter(o=>!o.ok),gaps=proposalGaps(cur,c);
+  SECTIONS.forEach(x=>{const d=$(`[data-dot="${x.id}"]`);if(d)d.className="dot "+sectionState(cur,x.id)});
+  const showCalc=cur.answers.show_calc!=="Nein";
+  const missing=parts.filter(p=>p.v<p.max);
+  $("#summary").innerHTML=`
+   <div class="card navy">
+     <h3>Fit für EasyRep</h3>
+     <div class="big num">${s}</div>
+     <div class="bar"><i style="width:${s}%"></i></div>
+     <div style="font-weight:700">${fl}</div>
+     <details class="fitwhy"><summary>Woraus sich das zusammensetzt</summary><div class="kv num" style="margin-top:8px">${parts.map(p=>`<span>${esc(p.l)}</span><b>${p.v} / ${p.max}</b>`).join("")}</div></details>
+     ${missing.length?`<p style="margin:8px 0 0;font-size:14px;color:var(--on-dark-soft)">Am meisten Luft: ${esc(missing.sort((a,b)=>(b.max-b.v)-(a.max-a.v)).slice(0,2).map(p=>p.l).join(", "))}. Nur intern.</p>`:""}
+   </div>
+   <div class="card ice">
+     <h3>Angebot</h3>
+     <div class="kv num">
+       <span>${nf(c.nInt)} × Intelligence</span><b>${chf(c.nInt*c.pInt)}</b>
+       ${c.nSrv?`<span>${nf(c.nSrv)} × Service</span><b>${chf(c.nSrv*c.pSrv)}</b>`:""}
+       <span class="tot">Pro Monat</span><b class="tot">${chf(c.monthly)}</b>
+       ${c.nCheck?`<span>${nf(c.nCheck)} zu prüfen</span><b>+ bis ${chf(c.nCheck*c.pInt)}</b>`:""}
+       <span>Pro Jahr</span><b>${chf(c.yearCost)}</b>
+       <span>Aktivierung einmalig</span><b>${c.act!==null?chf(c.act):"fehlt"}</b>
+       ${has(cur.answers.budget)?`<span>Budget des Kunden</span><b>${chf(num(cur.answers.budget))}</b>`:""}
+     </div>
+     ${c.enterprise?`<p class="note" style="margin:10px 0 0">Ab ${PRICES.enterpriseFrom} Fahrzeugen Enterprise. Ausgehandelten Preis unter Angebot eintragen.</p>`:""}
+   </div>
+   <div class="card ice">
+     <h3>Rechenbeispiel pro Jahr${showCalc?"":" (nicht im Vorschlag)"}</h3>
+     ${c.levers.length?`<div class="kv num">${c.levers.map(l=>`<span>${esc(l.l)}</span><b>${chf(l.v)}</b>`).join("")}
+       <span class="tot">Möglich</span><b class="tot">${chf(c.save)}</b>
+       <span>EasyRep</span><b>${chf(c.yearCost)}</b>
+       <span class="tot">Differenz</span><b class="tot" style="color:${c.net>=0?"var(--good)":"var(--bad)"}">${c.net>=0?"+":"−"}${chf(Math.abs(c.net))}</b></div>
+       ${c.net<0?`<p class="note" style="margin:10px 0 0">Nur intern sichtbar. Im Vorschlag steht stattdessen, was EasyRep pro Fahrzeug und Tag kostet.</p>`:""}`
+     :`<p class="note" style="margin:0">Erscheint, sobald ein Thema mit Zahl erfasst ist: Ausfälle, Stunden, Rückfragen, Werkstatt oder Treibstoff.</p>`}
+   </div>
+   <div class="card ice">
+     <h3>${miss.length?`Noch offen (${miss.length})`:"Alles Wichtige erfasst"}</h3>
+     <ul class="open">${(miss.length?miss:op.slice(0,4)).map(o=>`<li class="${o.ok?"done":""}">${esc(o.l)}</li>`).join("")}</ul>
+     ${gaps.length?`<h3 style="margin-top:16px">Für den Vorschlag</h3><ul class="open">${gaps.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`:""}
+     <button class="btn" style="margin-top:16px;width:100%" id="toprop">Vorschlag ansehen</button>
+   </div>`;
+  $("#toprop").onclick=()=>{location.hash="v-"+cur.id};
+  $("#minibar").innerHTML=`<span class="pill ${fitLabel(s)[1]} num">Fit ${s}</span><span class="num"><b>${chf(c.monthly)}</b>/Mt.</span><span>${miss.length?`${miss.length} offen`:"Komplett"}</span><button type="button" class="btn" id="minigo">Übersicht</button>`;
+  $("#minigo").onclick=()=>$("#summary").scrollIntoView({behavior:"auto",block:"start"});
+}
+
+/* ---------- proposal: one model, rendered to HTML and to a text PDF ---------- */
+function procLabel(v){const m=METHODS.find(x=>x.v===v);return m?m.l:""}
+function validUntil(a){
+  const A=a.answers||{};
+  if(has(A.gueltig)) return A.gueltig;
+  const base=a.meta&&a.meta.docAt?new Date(a.meta.docAt):new Date();
+  base.setDate(base.getDate()+30);
+  return fmtDate(base);
+}
+function docModel(a){
+  const A=a.answers||{}, P=a.pains||{}, c=calc(a), m=a.meta||{};
+  const firma=A.firma||"Ihr Betrieb";
+  const date=m.docAt?fmtDate(m.docAt):todayStr();
+  const fleet=[];const add=(n,s,p)=>{n=int(n);if(n>0)fleet.push(`${nf(n)} ${n===1?s:p}`)};
+  add(A.fz_lw,"Lieferwagen","Lieferwagen");add(A.fz_pw,"Personenwagen","Personenwagen");add(A.fz_lkw,"Lastwagen","Lastwagen");add(A.fz_andere,"Anhänger oder Maschine","Anhänger und Maschinen");
+  const nutzMap={"Einsätze bei Kunden":"Einsätze bei Kunden","Lieferungen und Touren":"Lieferungen und Touren","Baustellen":"Baustellen","Vermietung an Dritte":"die Vermietung","Interne Fahrten":"interne Fahrten"};
+  const gebMap={"Region":" in der Region","Mehrere Kantone":" über mehrere Kantone","Ganze Schweiz":" in der ganzen Schweiz","Auch Ausland":" in der Schweiz und im Ausland"};
+  const sit=[];
+  if(fleet.length===1) sit.push(`${firma} ist mit ${fleet[0]} unterwegs.`);
+  else if(fleet.length>1) sit.push(`${firma} ist mit ${nf(c.total)} Fahrzeugen unterwegs: ${listJoin(fleet)}.`);
+  if(has(A.nutzung)) sit.push(`Sie werden vor allem für ${listJoin(A.nutzung.map(x=>nutzMap[x]||x))} gebraucht.`);
+  if(A.gebiet) sit.push(`Die Fahrzeuge sind${gebMap[A.gebiet]} unterwegs.`);
+  const zu={"Fest pro Person":"Die meisten Fahrzeuge sind fest einer Person zugeteilt.","Pool":"Die Fahrzeuge werden aus einem gemeinsamen Pool genutzt.","Gemischt":"Ein Teil ist fest zugeteilt, ein Teil wird aus einem Pool genutzt."}[A.zuteilung];
+  if(zu) sit.push(zu);
+  if(A.heim==="Bei Mitarbeitenden") sit.push("Über Nacht stehen sie bei den Mitarbeitenden.");
+  if(A.heim==="Beides") sit.push("Über Nacht stehen sie teils am Betrieb, teils bei den Mitarbeitenden.");
+  const pains=PAINS.filter(p=>P[p.k]&&P[p.k].on).sort((x,y)=>(P[y.k].sev||2)-(P[x.k].sev||2));
+  const top=pains.slice(0,3), rest=pains.slice(3);
+  const procRows=PAINS.filter(p=>p.pl&&painMethod(a,p));
+  const bed=Array.isArray(A.bedenken)?A.bedenken:[];
+  const bedText={
+    "Datenschutz und Team":"Die Fahrweise wird pro Fahrzeug ausgewertet, nicht um Personen zu überwachen. Fahrer sehen ihre eigenen Fahrten und Fahrzeuge, und Sie legen fest, wer im Team was sieht. Gern stellen wir EasyRep Ihrem Team gemeinsam vor.",
+    "Kosten":"Die Preise sind offen: ein fester Betrag pro Fahrzeug und Monat, dazu eine einmalige Aktivierungsgebühr pro Fahrzeug.",
+    "Aufwand der Einführung":"Der Stecker kommt in die OBD-Buchse, ohne Werkstatt. Wir richten die App mit Ihren Fahrzeugen ein.",
+    "Laufender Vertrag":has(A.vertrag_bis)?`Wir richten den Start auf das Ende Ihres laufenden Vertrags aus (${A.vertrag_bis}).`:"Wir richten den Start auf das Ende Ihres laufenden Vertrags aus.",
+    "Passt es zu unseren Fahrzeugen?":"Vor dem Start prüfen wir Ihre Fahrzeugliste und sagen Ihnen pro Modell, welche Daten kommen."
+  };
+  const showCalc=A.show_calc!=="Nein"&&c.levers.length>0;
+  const intro=clean(m.intro||"").trim();
+  const rep=[A.rep_name,A.rep_mail,A.rep_tel].filter(has);
+  const S=[];
+
+  S.push({t:"cover",title:"Ihre Flotte mit EasyRep",sub:`Vorschlag für ${firma}`,left:{k:"Für",v:A.kontakt||firma,s:A.ort||""},right:{k:"Ihr Kontakt bei EasyRep",v:A.rep_name||"EasyRep AG",s:[A.rep_mail,A.rep_tel].filter(has).join(", ")},date});
+  if(intro) S.push({keep:true,blocks:intro.split(/\n+/).map(t=>({t:"lead",text:t}))});
+  const glance=[];
+  if(top.length) glance.push({k:"Ihre wichtigsten Themen",v:top.map(p=>`${p.l}: ${p.st}`)});
+  glance.push({k:"Kosten",v:[`${chf(c.monthly)} pro Monat für ${nf(c.nInt+c.nSrv)} Fahrzeuge${c.nCheck?`, dazu ${nf(c.nCheck)} nach Prüfung`:""}`,c.act!==null?`Einmalig ${chf(c.act)} Aktivierung`:"Einmalige Aktivierung gemäss Offerte"]});
+  if(has(A.naechster)) glance.push({k:"Nächster Schritt",v:[A.naechster+(has(A.naechster_datum)?`, ${fmtDate(A.naechster_datum)}`:"")]});
+  S.push({keep:true,blocks:[{t:"h2",text:"Auf einen Blick"},{t:"glance",rows:glance}]});
+
+  const sitBlocks=[{t:"h2",text:"Ihre Ausgangslage"}];
+  if(sit.length) sitBlocks.push({t:"p",text:sit.join(" ")});
+  if(has(A.ziel)) sitBlocks.push({t:"box",label:"Ihr Ziel",text:A.ziel});
+  if(procRows.length) sitBlocks.push({t:"table",head:["Ablauf","Heute","Mit EasyRep"],widths:["32%","24%","44%"],rows:procRows.map(p=>[p.pl,procLabel(painMethod(a,p)),p.pe])});
+  S.push({blocks:sitBlocks});
+
+  if(top.length){
+    const bl=[{t:"h2",text:"Ihre Themen, unsere Lösung"}];
+    if(BRANCHEN[A.branche]) bl.push({t:"p",text:`Für Betriebe wie Ihren heisst das: ${BRANCHEN[A.branche]}`});
+    top.forEach(p=>{const s=P[p.k];const x=num(s.x);let you=(p.y&&x>0)?p.y(x):"";
+      if(p.k==="admin"&&["Erlaubt","Teilweise"].includes(A.privat)) you=[you,"Weil Ihre Fahrzeuge auch privat genutzt werden, trennt das Fahrtenbuch Dienst- und Privatfahrten sauber. Was das steuerlich für Sie heisst, klären Sie am besten mit Ihrer Treuhand."].filter(Boolean).join(" ");
+      bl.push({t:"pain",title:p.l,today:has(s.n)?s.n:p.dl,quote:has(s.n)&&!!s.w,withTitle:p.st,withText:p.s,you})});
+    if(rest.length) bl.push({t:"p",text:`Ebenfalls besprochen: ${listJoin(rest.map(p=>`${p.l} (${p.st})`))}.`});
+    S.push({blocks:bl});
+  }
+
+  const data=[{t:"h2",text:"Was Ihre Fahrzeuge liefern"},{t:"p",text:"Nicht jedes Fahrzeug liefert dieselben Daten. Bei Fahrzeugen ab Baujahr 2008 funktionieren Ortung, Fahrtenbuch, Fahrweise, Batteriespannung, Unfall- und Abschleppmeldung und Standzeiten bei über 95 Prozent. Fehlercodes, Kilometerstand und Tankinhalt hängen vom Modell ab. Das prüfen wir vor dem Start mit Ihrer Fahrzeugliste."}];
+  if(has(A.fahrzeugliste)) data.push({t:"p",text:"Ihre Fahrzeugliste liegt uns vor. Wir prüfen sie Modell für Modell und melden Ihnen das Ergebnis vor dem Start."});
+  if(int(A.fz_vor2008)>0) data.push({t:"p",text:`${nf(A.fz_vor2008)} Ihrer Fahrzeuge sind älter als Baujahr 2008. Diese prüfen wir einzeln. Wo der Stecker keine Daten liefert, führen Sie Werkstatt, Dokumente und Kosten im Service-Plan.`});
+  if(int(A.fz_lkw)>0) data.push({t:"p",text:"Bei Lastwagen über 3,5 t klären wir die Anbindung pro Modell."});
+  if(int(A.fz_andere)>0) data.push({t:"p",text:"Anhänger und Maschinen ohne Stecker laufen im Service-Plan mit, damit Werkstatt, Dokumente und Kosten an einem Ort bleiben."});
+  if(A.oem==="Ja") data.push({t:"p",text:"Einige Ihrer Fahrzeuge haben bereits Dienste des Herstellers. EasyRep bringt alle Fahrzeuge, egal welcher Marke, in eine Übersicht."});
+  S.push({keep:true,blocks:data});
+
+  const rows=[], tot=[];
+  if(c.nInt) rows.push(["Intelligence",`Ortung, Fahrtenbuch, Fahrweise und alle Meldungen. ${chf2(c.pInt)} pro Fahrzeug und Monat.`,nf(c.nInt),chf(c.nInt*c.pInt)]);
+  if(c.nSrv) rows.push(["Service",`Ohne Stecker: Werkstattaufträge, Dokumente, Kosten. ${chf2(c.pSrv)} pro Fahrzeug und Monat.`,nf(c.nSrv),chf(c.nSrv*c.pSrv)]);
+  tot.push(rows.length); rows.push(["Total pro Monat",`Pro Jahr ${chf(c.yearCost)}`,nf(c.nInt+c.nSrv),chf(c.monthly)]);
+  if(c.nCheck) rows.push(["Nach Prüfung",`Lastwagen und Fahrzeuge vor 2008: je nach Ergebnis Intelligence oder Service, ${chf2(c.pSrv)} bis ${chf2(c.pInt)} pro Fahrzeug und Monat.`,nf(c.nCheck),`bis ${chf(c.nCheck*c.pInt)}`]);
+  const cond=[];
+  cond.push(["Aktivierung",c.act!==null?`Einmalig ${chf(num(A.aktivierung))} pro Fahrzeug mit Stecker, total ${chf(c.act)}`:"Einmalig pro Fahrzeug mit Stecker, gemäss Offerte"]);
+  if(has(A.laufzeit)) cond.push(["Vertragsdauer",A.laufzeit]);
+  if(has(A.kuendigung)) cond.push(["Kündigungsfrist",A.kuendigung]);
+  cond.push(["Gültig bis",validUntil(a)]);
+  cond.push(["Preise","Alle Preise in CHF, exkl. MWST."]);
+  const costBlocks=[{t:"h2",text:"Kosten und Konditionen"},{t:"table",head:["Plan","Inhalt","Fahrzeuge","Pro Monat"],widths:["20%","50%","12%","18%"],align:["l","l","r","r"],rows,tot}];
+  if(c.enterprise&&!has(A.preis_int)) costBlocks.push({t:"p",small:true,text:`Ab ${PRICES.enterpriseFrom} Fahrzeugen machen wir Ihnen ein eigenes Angebot. Die Zahlen oben rechnen mit dem Listenpreis.`});
+  costBlocks.push({t:"kv",rows:cond});
+  S.push({keep:true,blocks:costBlocks});
+
+  if(showCalc){
+    const crow=c.levers.map(l=>[l.l,`${l.basis} = ${chf(l.base)}`,`${String(l.pct).replace(".",",")} %`,chf(l.v)]);
+    const ctot=[crow.length];crow.push(["Mögliche Einsparung","","",chf(c.save)]);
+    const cb=[{t:"h2",text:"Rechenbeispiel"},{t:"p",text:"Mit Ihren Angaben und vorsichtigen Annahmen. Die Annahmen stehen in der Tabelle, damit Sie sie selbst prüfen können."}];
+    if(c.net>=0){crow.push(["EasyRep pro Jahr","Ohne einmalige Aktivierung","",chf(c.yearCost)]);ctot.push(crow.length);crow.push(["Differenz pro Jahr","","",`+${chf(c.net)}`])}
+    cb.push({t:"table",head:["Wirkung","Grundlage","Annahme","Pro Jahr"],widths:["26%","48%","11%","15%"],align:["l","l","r","r"],rows:crow,tot:ctot});
+    if(c.net<0){
+      const months=Math.max(1,Math.floor(c.ausfallkosten/c.pInt));
+      cb.push({t:"p",text:`EasyRep kostet ${chf2(c.perDay)} pro Fahrzeug und Tag. Ein einziger vermiedener Ausfall (${chf(c.ausfallkosten)}) entspricht rund ${nf(months)} Monaten EasyRep für ein Fahrzeug.`});
+    }
+    cb.push({t:"p",small:true,text:"Ein Rechenbeispiel, keine Zusage. Was EasyRep bei Ihnen bewirkt, hängt von Ihrem Betrieb ab. Nicht eingerechnet sind Wirkungen, die sich schwer beziffern lassen, etwa zufriedenere Kunden oder weniger Stress im Büro."});
+    S.push({keep:true,blocks:cb});
+  }
+
+  if(bed.length) S.push({keep:true,blocks:[{t:"h2",text:"Ihre Fragen"},...bed.map(b=>({t:"qa",q:b,a:bedText[b]||""}))]});
+  else S.push({keep:true,blocks:[{t:"h2",text:"Sicherheit, nicht Kontrolle"},{t:"p",text:"Die Fahrweise wird pro Fahrzeug ausgewertet, damit Material geschont wird und niemand liegen bleibt. Ihr Team wird vorher informiert, und Sie legen fest, wer was sieht."}]});
+
+  const nx=[{t:"h2",text:"So geht es weiter"},{t:"steps",items:[{b:"Prüfen",t:"Sie nennen uns Ihre Modelle, wir sagen, welche Daten sie liefern."},{b:"Einstecken",t:"Der Buddy One kommt in die OBD-Buchse. Ohne Werkstatt."},{b:"Im Blick",t:"Sie sehen Ihre Fahrzeuge live und erhalten Meldungen."}]}];
+  if(has(A.naechster)||rep.length) nx.push({t:"next",title:has(A.naechster)?`Vereinbart: ${A.naechster}${has(A.naechster_datum)?", "+fmtDate(A.naechster_datum):""}`:"",text:rep.join(", ")});
+  S.push({keep:true,blocks:nx});
+  S.push({keep:true,blocks:[{t:"h2",text:"Auftrag"},{t:"p",text:`${firma} bestellt EasyRep zu den oben genannten Preisen und Konditionen.`},{t:"sign",left:`Ort, Datum, Unterschrift ${firma}`,right:"Ort, Datum, Unterschrift EasyRep AG"}]});
+  S.push({t:"foot",text:`EasyRep AG, Aarau. Spin-out der ETH Zürich. Stand ${date}.`});
+  return S;
+}
+
+const DOC_CSS=`
+.d-paper{width:794px;margin:0 auto;background:#fff;color:#14181F;font-family:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.d-paper *{box-sizing:border-box}
+.d-cover{background:#0F1F3D;color:#fff;padding:44px 56px 40px}
+.d-logo{font-weight:900;font-size:26px;letter-spacing:-0.03em}
+.d-logo .rep{color:#509EEB}
+.d-cover h1{margin:56px 0 0;font-size:46px;font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-0.03em;text-wrap:balance}
+.d-cover .d-for{margin-top:14px;font-size:19px;color:#D0DBE6}
+.d-cover .d-meta{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:13.5px;color:#D0DBE6}
+.d-cover .d-meta b{display:block;color:#fff;font-size:14.5px}
+.d-body{padding:36px 56px 24px}
+.d-sec{margin-bottom:34px}
+.d-sec h2{margin:0 0 12px;font-size:24px;font-weight:900;text-transform:uppercase;letter-spacing:-0.02em;line-height:1.05;color:#0F1F3D}
+.d-sec p{margin:0 0 10px;max-width:640px}
+.d-lead{font-size:17px;line-height:1.5}
+.d-small{font-size:12px;color:#4B5363}
+.d-table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13.5px}
+.d-table th{text-align:left;font-weight:700;color:#4B5363;font-size:12.5px;padding:0 12px}
+.d-table td{background:#F2F5F8;padding:10px 12px;vertical-align:top}
+.d-table td:first-child{border-radius:10px 0 0 10px;font-weight:700}
+.d-table td:last-child{border-radius:0 10px 10px 0}
+.d-table .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.d-table tr.tot td{background:#E4EBF1;font-weight:900}
+.d-glance{display:grid;gap:6px}
+.d-glance div{display:grid;grid-template-columns:180px 1fr;gap:16px;background:#F2F5F8;border-radius:12px;padding:12px 16px}
+.d-glance b{font-weight:700}
+.d-glance p{margin:0}
+.d-kv{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;margin-top:10px;font-size:13.5px}
+.d-kv b{font-weight:700}
+.d-pain{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.d-pain > div{padding:16px 18px}
+.d-today{background:#F2F5F8;border-radius:14px 0 0 14px}
+.d-with{background:#0F1F3D;color:#fff;border-radius:0 14px 14px 0}
+.d-k{display:block;font-size:12px;font-weight:700;margin-bottom:6px}
+.d-today .d-k{color:#4B5363}
+.d-with .d-k{color:#B8D2EB}
+.d-pain h3{margin:0 0 6px;font-size:16px;font-weight:900}
+.d-pain p{margin:0 0 6px}
+.d-quote{font-style:italic}
+.d-with .d-you{color:#B8D2EB;margin-top:6px}
+.d-box{background:#F2F5F8;border-radius:14px;padding:16px 18px;margin:8px 0 12px}
+.d-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.d-steps div{background:#F2F5F8;border-radius:14px;padding:16px}
+.d-steps b{display:block;font-size:16px;font-weight:900;margin-bottom:4px}
+.d-next{background:#285ABD;color:#fff;border-radius:14px;padding:18px 20px;margin-top:10px}
+.d-next b{font-size:17px}
+.d-sign{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px;font-size:12.5px;color:#4B5363}
+.d-sign div{border-top:1.5px solid #14181F;padding-top:6px}
+.d-foot{padding:24px 56px 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.d-foot .d-logo{font-size:56px;color:#0F1F3D;line-height:.9}
+.d-foot .d-logo .rep{color:#308CE8}
+.d-foot p{margin:0;font-size:12px;color:#4B5363;text-align:right;max-width:300px}
+`;
+document.getElementById("doc-css").textContent=DOC_CSS;
+
+function blockHTML(b){
+  switch(b.t){
+    case "lead": return `<p class="d-lead">${esc(b.text)}</p>`;
+    case "h2": return `<h2>${esc(b.text)}</h2>`;
+    case "p": return `<p${b.small?' class="d-small"':""}>${esc(b.text)}</p>`;
+    case "box": return `<div class="d-box"><span class="d-k" style="color:#4B5363">${esc(b.label)}</span>${esc(b.text)}</div>`;
+    case "glance": return `<div class="d-glance">${b.rows.map(r=>`<div><b>${esc(r.k)}</b><span>${r.v.map(x=>`<p>${esc(x)}</p>`).join("")}</span></div>`).join("")}</div>`;
+    case "kv": return `<div class="d-kv">${b.rows.map(r=>`<b>${esc(r[0])}</b><span>${esc(r[1])}</span>`).join("")}</div>`;
+    case "table": {const al=b.align||[];return `<table class="d-table"><thead><tr>${b.head.map((h,i)=>`<th${al[i]==="r"?' class="r"':""}>${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r,ri)=>`<tr${(b.tot||[]).includes(ri)?' class="tot"':""}>${r.map((cell,i)=>`<td${al[i]==="r"?' class="r"':""}>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table>`}
+    case "pain": return `<div class="d-pain"><div class="d-today"><span class="d-k">Heute</span><h3>${esc(b.title)}</h3><p${b.quote?' class="d-quote"':""}>${b.quote?"«"+esc(b.today)+"»":esc(b.today)}</p></div><div class="d-with"><span class="d-k">Mit EasyRep</span><h3>${esc(b.withTitle)}</h3><p>${esc(b.withText)}</p>${b.you?`<p class="d-you">${esc(b.you)}</p>`:""}</div></div>`;
+    case "qa": return `<p><b>${esc(b.q)}</b><br>${esc(b.a)}</p>`;
+    case "steps": return `<div class="d-steps">${b.items.map(i=>`<div><b>${esc(i.b)}</b>${esc(i.t)}</div>`).join("")}</div>`;
+    case "next": return `<div class="d-next">${b.title?`<b>${esc(b.title)}</b><br>`:""}${esc(b.text)}</div>`;
+    case "sign": return `<div class="d-sign"><div>${esc(b.left)}</div><div>${esc(b.right)}</div></div>`;
+  }
+  return "";
+}
+function docHTML(a){
+  const S=docModel(a);
+  const cover=S.find(s=>s.t==="cover"), foot=S.find(s=>s.t==="foot");
+  return `<div class="d-paper" id="doc-paper">
+  <div class="d-cover"><div class="d-logo">easy<span class="rep">rep</span></div><h1>${esc(cover.title)}</h1><div class="d-for">${esc(cover.sub)}</div>
+    <div class="d-meta"><div>${esc(cover.left.k)}<b>${esc(cover.left.v)}</b>${esc(cover.left.s)}</div><div>${esc(cover.right.k)}<b>${esc(cover.right.v)}</b>${esc(cover.right.s)}</div></div></div>
+  <div class="d-body">${S.filter(s=>s.blocks).map(s=>`<div class="d-sec">${s.blocks.map(blockHTML).join("")}</div>`).join("")}</div>
+  <div class="d-foot"><div class="d-logo">easy<span class="rep">rep</span></div><p>${esc(foot.text)}</p></div>
+</div>`;
+}
+
+/* Text PDF via pdfmake with the brand font embedded: selectable text, small file, real page breaks. */
+const PC={navy:"#0F1F3D",primary:"#285ABD",ice:"#F2F5F8",iceStrong:"#E4EBF1",ink:"#14181F",soft:"#4B5363",onDark:"#D0DBE6",onDarkSoft:"#B8D2EB",logoDark:"#509EEB",logoLight:"#308CE8"};
+function pdfDef(a){
+  const S=docModel(a);
+  const cover=S.find(s=>s.t==="cover"), foot=S.find(s=>s.t==="foot");
+  const W=595.28, M=48, CW=W-2*M;
+  const fillLayout=(fills)=>({hLineWidth:(i,node)=>(i===0||i===node.table.body.length)?0:4,vLineWidth:()=>0,hLineColor:()=>"#ffffff",paddingLeft:()=>9,paddingRight:()=>9,paddingTop:()=>7,paddingBottom:()=>7,fillColor:fills});
+  const block=b=>{
+    switch(b.t){
+      case "lead": return {text:b.text,fontSize:13,lineHeight:1.3,margin:[0,0,0,8]};
+      case "h2": return {text:b.text.toUpperCase(),font:"SB",fontSize:17,color:PC.navy,margin:[0,0,0,8]};
+      case "p": return b.small?{text:b.text,fontSize:8.5,color:PC.soft,margin:[0,2,0,6]}:{text:b.text,margin:[0,0,0,7]};
+      case "box": return {table:{widths:["*"],body:[[{stack:[{text:b.label,bold:true,fontSize:8.5,color:PC.soft,margin:[0,0,0,3]},{text:b.text}]}]]},layout:fillLayout(()=>PC.ice),margin:[0,2,0,10]};
+      case "glance": return {table:{widths:[130,"*"],body:b.rows.map(r=>[{text:r.k,bold:true},{stack:r.v.map(x=>({text:x,margin:[0,0,0,2]}))}])},layout:fillLayout(()=>PC.ice),margin:[0,0,0,4]};
+      case "kv": return {table:{widths:[110,"*"],body:b.rows.map(r=>[{text:r[0],bold:true},{text:r[1]}])},layout:"noBorders",fontSize:9.5,margin:[0,8,0,0]};
+      case "table": {
+        const al=b.align||[];
+        const body=[b.head.map((h,i)=>({text:h,bold:true,fontSize:8.5,color:PC.soft,alignment:al[i]==="r"?"right":"left"}))];
+        b.rows.forEach((r,ri)=>body.push(r.map((cell,i)=>Object.assign({text:cell,alignment:al[i]==="r"?"right":"left"},(b.tot||[]).includes(ri)?{font:"SB"}:{bold:i===0}))));
+        const tot=new Set((b.tot||[]).map(x=>x+1));
+        return {table:{headerRows:1,dontBreakRows:true,widths:b.widths||b.head.map(()=>"*"),body},fontSize:9.5,layout:fillLayout(i=>i===0?null:(tot.has(i)?PC.iceStrong:PC.ice)),margin:[0,0,0,6]};
+      }
+      case "pain": return {unbreakable:true,table:{widths:["*","*"],body:[[
+        {stack:[{text:"Heute",bold:true,fontSize:8.5,color:PC.soft,margin:[0,0,0,4]},{text:b.title,font:"SB",fontSize:11.5,margin:[0,0,0,4]},{text:b.quote?`«${b.today}»`:b.today,italics:b.quote}],fillColor:PC.ice},
+        {stack:[{text:"Mit EasyRep",bold:true,fontSize:8.5,color:PC.onDarkSoft,margin:[0,0,0,4]},{text:b.withTitle,font:"SB",fontSize:11.5,color:"#ffffff",margin:[0,0,0,4]},{text:b.withText,color:"#ffffff"},b.you?{text:b.you,color:PC.onDarkSoft,margin:[0,5,0,0]}:{text:""}],fillColor:PC.navy}
+      ]]},layout:{hLineWidth:()=>0,vLineWidth:(i)=>i===1?4:0,vLineColor:()=>"#ffffff",paddingLeft:()=>12,paddingRight:()=>12,paddingTop:()=>11,paddingBottom:()=>11},margin:[0,0,0,8]};
+      case "qa": return {text:[{text:b.q+"\n",bold:true},b.a],margin:[0,0,0,8]};
+      case "steps": return {table:{widths:["*","*","*"],body:[b.items.map(i=>({stack:[{text:i.b,font:"SB",fontSize:11.5,margin:[0,0,0,3]},{text:i.t}],fillColor:PC.ice}))]},layout:{hLineWidth:()=>0,vLineWidth:(i,node)=>(i===0||i===node.table.widths.length)?0:6,vLineColor:()=>"#ffffff",paddingLeft:()=>11,paddingRight:()=>11,paddingTop:()=>11,paddingBottom:()=>11}};
+      case "next": return {table:{widths:["*"],body:[[{stack:[b.title?{text:b.title,font:"SB",fontSize:12,color:"#ffffff",margin:[0,0,0,3]}:{text:""},{text:b.text,color:"#ffffff"}],fillColor:PC.primary}]]},layout:fillLayout(()=>PC.primary),margin:[0,8,0,0]};
+      case "sign": return {columns:[{stack:[{canvas:[{type:"line",x1:0,y1:0,x2:(CW-30)/2,y2:0,lineWidth:1,lineColor:PC.ink}]},{text:b.left,fontSize:8.5,color:PC.soft,margin:[0,4,0,0]}]},{stack:[{canvas:[{type:"line",x1:0,y1:0,x2:(CW-30)/2,y2:0,lineWidth:1,lineColor:PC.ink}]},{text:b.right,fontSize:8.5,color:PC.soft,margin:[0,4,0,0]}]}],columnGap:30,margin:[0,40,0,0]};
+    }
+    return {text:""};
+  };
+  const content=[
+    {text:[{text:"easy",color:"#ffffff"},{text:"rep",color:PC.logoDark}],font:"SB",fontSize:20,margin:[0,0,0,34]},
+    {text:cover.title.toUpperCase(),font:"SB",fontSize:32,color:"#ffffff",lineHeight:0.95},
+    {text:cover.sub,fontSize:13.5,color:PC.onDark,margin:[0,8,0,22]},
+    {columns:[
+      {stack:[{text:cover.left.k,fontSize:9,color:PC.onDark},{text:cover.left.v,bold:true,color:"#ffffff"},{text:cover.left.s,fontSize:9,color:PC.onDark}]},
+      {stack:[{text:cover.right.k,fontSize:9,color:PC.onDark},{text:cover.right.v,bold:true,color:"#ffffff"},{text:cover.right.s,fontSize:9,color:PC.onDark}]}
+    ],margin:[0,0,0,46]}
+  ];
+  S.filter(s=>s.blocks).forEach(s=>{
+    const st={stack:s.blocks.map(block),margin:[0,0,0,20]};
+    if(s.keep&&s.blocks.length<=6) st.unbreakable=true;
+    content.push(st);
+  });
+  content.push({columns:[{text:[{text:"easy",color:PC.navy},{text:"rep",color:PC.logoLight}],font:"SB",fontSize:34,width:160,noWrap:true},{text:foot.text,fontSize:8,color:PC.soft,alignment:"right",margin:[0,14,0,0]}],columnGap:20,margin:[0,10,0,0],unbreakable:true});
+  return {
+    pageSize:"A4",pageMargins:[M,M,M,52],
+    info:{title:fileBase(),author:"EasyRep AG"},
+    defaultStyle:{font:"S",fontSize:10,lineHeight:1.25,color:PC.ink},
+    background:(page)=>page===1?{canvas:[{type:"rect",x:0,y:0,w:W,h:262,color:PC.navy}]}:null,
+    footer:(p,n)=>p===1?null:{columns:[{text:`Vorschlag für ${(a.answers&&a.answers.firma)||"Ihren Betrieb"}`,fontSize:8,color:PC.soft},{text:`Seite ${p} von ${n}`,fontSize:8,color:PC.soft,alignment:"right"}],margin:[M,18,M,0]},
+    content
+  };
+}
+
+function renderProposalPane(){
+  const m=cur.meta, c=calc(cur), gaps=proposalGaps(cur,c);
+  $("#pane").innerHTML=`
+  <div class="ptools">
+    <div style="display:grid;gap:14px">
+      <label class="f" for="intro"><span class="fl">Persönliche Einleitung</span><span class="ask" style="margin-top:0">Steht ganz oben im Vorschlag. Selbst schreiben oder von Claude aus der Analyse formulieren lassen.</span><textarea id="intro" placeholder="Leer lassen, wenn der Vorschlag ohne Einleitung starten soll." ${CAN_WRITE?"":"disabled"}>${esc(m.intro||"")}</textarea></label>
+      ${gaps.length?`<div><span class="fl">Vor dem Versand prüfen</span><ul class="open" style="margin-top:6px">${gaps.map(g=>`<li>${esc(g)}</li>`).join("")}</ul></div>`:""}
+      ${m.docAt?`<p class="note" style="margin:0">Zuletzt heruntergeladen am ${esc(fmtDate(m.docAt,true))}. Diese Version ist gespeichert${m.sentHtml?` <button class="link" id="sentbtn">ansehen</button>`:""}.</p>`:""}
+    </div>
+    <div class="pbtns">
+      ${SAMPLE&&CAN_WRITE?`<button class="btn soft" id="genintro">Einleitung mit Claude</button><button class="btn soft" id="genmail">E-Mail mit Claude</button>`:""}
+      ${DOWNLOADS?`<button class="btn" id="pdfbtn">PDF herunterladen</button><button class="btn soft" id="htmlbtn">Als HTML-Datei</button>`:`<p class="note">Herunterladen ist in diesem Browser nicht verfügbar.</p>`}
+    </div>
+  </div>
+  <div class="paperwrap"><div id="docwrap">${docHTML(cur)}</div></div>`;
+  const ta=$("#intro");
+  ta.addEventListener("input",()=>{cur.meta.intro=ta.value;touch(["meta","intro"]);$("#docwrap").innerHTML=docHTML(cur)});
+  const gi=$("#genintro");if(gi)gi.onclick=genIntro;
+  const gm=$("#genmail");if(gm)gm.onclick=genMail;
+  const pb=$("#pdfbtn");if(pb)pb.onclick=downloadPdf;
+  const hb=$("#htmlbtn");if(hb)hb.onclick=downloadHtml;
+  const sb=$("#sentbtn");if(sb)sb.onclick=()=>{$("#docwrap").innerHTML=m.sentHtml;toast("Gespeicherte Version. Zum aktuellen Stand Seite neu öffnen.")};
+}
+function fileBase(){return ("EasyRep Vorschlag "+((cur&&cur.answers.firma)||"Kunde")).replace(/[^\p{L}\p{N} _.-]/gu,"").trim()}
+function loadScript(src,ready){return new Promise((res,rej)=>{if(ready&&ready())return res();const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+/* Downloading freezes what was sent: date and a copy of the document are stored with the analysis. */
+function recordSent(){
+  cur.meta.docAt=Date.now();
+  touch(["meta","docAt"]);
+  cur.meta.sentHtml=docHTML(cur);
+  touch(["meta","sentHtml"]);
+}
+async function downloadPdf(){
+  const b=$("#pdfbtn");b.disabled=true;b.textContent="PDF wird erstellt …";
+  try{
+    await loadScript("vendor/pdfmake.min.js",()=>window.pdfMake);
+    await loadScript("vendor/fonts.js",()=>window.FONT_VFS);
+    window.pdfMake.vfs=window.FONT_VFS;
+    window.pdfMake.fonts={S:{normal:"s400.woff",bold:"s700.woff",italics:"s400.woff",bolditalics:"s700.woff"},SB:{normal:"s900.woff",bold:"s900.woff",italics:"s900.woff",bolditalics:"s900.woff"}};
+    if(!cur.meta.docAt) cur.meta.docAt=Date.now();
+    const blob=await new Promise((res,rej)=>{try{window.pdfMake.createPdf(pdfDef(cur)).getBlob(res)}catch(e){rej(e)}});
+    await DOWNLOADS.save({filename:fileBase()+".pdf",data:blob});
+    recordSent();
+    toast("PDF gespeichert");
+    renderProposalPane();
+  }catch(e){
+    if(e&&e.code==="declined"){}
+    else if(e&&e.code==="rate_limited") toast("Ein Download wartet noch auf Bestätigung.");
+    else toast("PDF konnte nicht erstellt werden. Laden Sie die HTML-Datei und drucken Sie sie als PDF.");
+  }finally{const bb=$("#pdfbtn");if(bb){bb.disabled=false;bb.textContent="PDF herunterladen"}}
+}
+async function downloadHtml(){
+  if(!cur.meta.docAt) cur.meta.docAt=Date.now();
+  const html=`<!DOCTYPE html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(fileBase())}</title><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700;900&display=swap" rel="stylesheet"><style>body{margin:0;background:#E4EBF1;padding:24px 0}${DOC_CSS}@media print{body{background:#fff;padding:0}.d-sec{break-inside:avoid}}</style></head><body>${docHTML(cur)}</body></html>`;
+  try{await DOWNLOADS.save({filename:fileBase()+".html",data:html});recordSent();toast("HTML-Datei gespeichert");renderProposalPane()}
+  catch(e){if(e&&e.code!=="declined")toast("Speichern hat nicht geklappt. Bitte nochmals versuchen.")}
+}
+
+/* ---------- Claude helpers ---------- */
+function analysisFacts(a){
+  const A=a.answers||{},c=calc(a);
+  return {
+    firma:A.firma,branche:A.branche,ort:A.ort,ansprechperson:A.kontakt,rolle:A.rolle,
+    anlass:{ausloeser:A.ausloeser,warum_jetzt:A.anlass_text},
+    fahrzeuge:{lieferwagen:int(A.fz_lw),personenwagen:int(A.fz_pw),lastwagen:int(A.fz_lkw),anhaenger_maschinen:int(A.fz_andere)},
+    einsatz:A.nutzung,gebiet:A.gebiet,private_nutzung:A.privat,
+    themen:PAINS.filter(p=>painOn(a,p.k)).map(p=>({thema:p.l,staerke:({1:"etwas",2:"deutlich",3:"stark"})[a.pains[p.k].sev||2],was_der_kunde_sagt:a.pains[p.k].n||"",loesung:p.st})),
+    ziel:A.ziel,bedenken:A.bedenken,naechster_schritt:A.naechster,naechster_schritt_datum:A.naechster_datum?fmtDate(A.naechster_datum):"",
+    angebot_pro_monat_chf:c.monthly,kontakt_easyrep:A.rep_name
+  };
+}
+const WRITE_RULES=`- Deutsch für die Schweiz: immer "ss", nie "ß". Sie-Form.
+- Keine Gedankenstriche (weder – noch —).
+- Keine Werbefloskeln, keine Superlative, keine Zahlen, Zeitangaben oder Versprechen, die nicht in den Daten stehen.`;
+async function genIntro(){
+  const b=$("#genintro"),ta=$("#intro");
+  const facts=analysisFacts(cur);
+  if(!facts.themen.length&&!has(facts.ziel)){toast("Erst Themen oder Ziel erfassen, dann kann Claude die Einleitung schreiben.");return}
+  b.disabled=true;b.textContent="Claude schreibt …";
+  const prompt=`Du schreibst für die EasyRep AG (Flottensoftware für Schweizer KMU, Aarau) den Einleitungsabsatz eines persönlichen Vorschlags an einen Kunden nach einem Gespräch.
+
+Regeln:
+${WRITE_RULES}
+- 3 bis 5 Sätze, ein Absatz, kein Titel, keine Anrede wie "Sehr geehrte".
+- Beziehe dich konkret auf den Anlass, das Ziel und die wichtigsten Themen des Kunden.
+- Schliesse mit einem Satz, der auf den Vorschlag unten verweist.
+- Gib nur den Absatz aus.
+
+Daten aus dem Gespräch (JSON):
+${JSON.stringify(facts,null,1)}`;
+  try{
+    const r=await SAMPLE(prompt,{modelTier:"default",onText:({text})=>{ta.value=clean(text)}});
+    ta.value=clean(r.text).trim();cur.meta.intro=ta.value;touch(["meta","intro"]);$("#docwrap").innerHTML=docHTML(cur);
+  }catch(e){
+    if(e&&e.code==="not_granted"){b.classList.add("hidden");return}
+    toast(e&&e.code==="rate_limited"?"Claude ist gerade ausgelastet. Bitte kurz warten.":"Claude konnte die Einleitung nicht schreiben.");
+  }finally{b.disabled=false;b.textContent="Einleitung mit Claude"}
+}
+async function genMail(){
+  const b=$("#genmail");
+  b.disabled=true;b.textContent="Claude schreibt …";
+  const prompt=`Schreibe für die EasyRep AG die E-Mail, mit der der Vorschlag (PDF im Anhang) nach dem Gespräch an den Kunden geht.
+
+Regeln:
+${WRITE_RULES}
+- Erste Zeile: "Betreff: ..." mit einem kurzen, konkreten Betreff. Dann eine Leerzeile, dann die E-Mail.
+- Höchstens 5 Sätze im Text, Ergebnis zuerst. Anrede mit dem Namen der Ansprechperson, falls bekannt.
+- Nenne das wichtigste Thema des Kunden und den vereinbarten nächsten Schritt mit Datum, falls vorhanden.
+- Grussformel mit dem Namen des EasyRep-Kontakts, falls vorhanden.
+
+Daten (JSON):
+${JSON.stringify(analysisFacts(cur),null,1)}`;
+  try{
+    const r=await SAMPLE(prompt,{modelTier:"default"});
+    const text=clean(r.text).trim();
+    openModal(`<h2 id="modal-title">E-Mail an den Kunden</h2><p style="margin:0">Prüfen, anpassen, dann kopieren. Das PDF hängen Sie selbst an.</p><label class="hidden" for="mail-ta">E-Mail</label><textarea id="mail-ta">${esc(text)}</textarea><div class="acts"><button class="link" id="mcancel">Schliessen</button><button class="btn" id="mok">Kopieren</button></div>`);
+    $("#mcancel").onclick=closeModal;$("#mok").onclick=()=>{copyText($("#mail-ta").value);closeModal()};
+  }catch(e){toast(e&&e.code==="rate_limited"?"Claude ist gerade ausgelastet. Bitte kurz warten.":"Claude konnte die E-Mail nicht schreiben.")}
+  finally{b.disabled=false;b.textContent="E-Mail mit Claude"}
+}
+function openModal(html){$("#modal-box").innerHTML=html;$("#modal").classList.add("show")}
+function closeModal(){$("#modal").classList.remove("show")}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+function confirmDelete(){
+  openModal(`<h2 id="modal-title">Analyse löschen?</h2><p style="margin:0">«${esc(cur.answers.firma||"Ohne Namen")}» wird für alle gelöscht. Das lässt sich nicht rückgängig machen.</p><div class="acts"><button class="link" id="mcancel">Abbrechen</button><button class="btn" id="mok" style="background:var(--bad)">Löschen</button></div>`);
+  $("#mcancel").onclick=closeModal;$("#mok").onclick=()=>{const id=cur.id;closeModal();clearTimeout(saveTimer);pending={};removeAnalysis(id)};
+}
+function openNotes(){
+  const prev=(cur.meta.notesRaw||[]);
+  openModal(`<h2 id="modal-title">Text einfügen</h2><p style="margin:0">Gesprächsnotizen, ein Transkript, eine E-Mail des Kunden oder Text von seiner Website. Claude schlägt Werte vor, Sie wählen, was übernommen wird. Der Text wird bei der Analyse gespeichert.</p><label class="hidden" for="notes-in">Text</label><textarea id="notes-in" placeholder="z. B. 12 Lieferwagen, meist VW Crafter, Disposition per Telefon, letzte Woche zwei Wagen mit leerer Batterie ..."></textarea>${prev.length?`<p class="note" style="margin:0">${prev.length} frühere Texte gespeichert, zuletzt am ${esc(fmtDate(prev[prev.length-1].at,true))}.</p>`:""}<div class="acts"><button class="link" id="mcancel">Abbrechen</button><button class="btn" id="mok">Vorschläge holen</button></div>`);
+  $("#mcancel").onclick=closeModal;$("#mok").onclick=runNotes;setTimeout(()=>$("#notes-in").focus(),30);
+}
+function schemaText(){
+  const lines=[];
+  SECTIONS.forEach(s=>s.fields.forEach(f=>{if(!f.k||f.k.startsWith("pct_")||f.k.startsWith("rep_")||s.id==="angebot"||f.t==="date")return;
+    lines.push(`answers.${f.k}: ${f.l}; ${f.t==="num"?"Zahl":f.t==="chips"?"genau einer von "+JSON.stringify(f.o):f.t==="multi"?"Liste aus "+JSON.stringify(f.o):"Text"}`)}));
+  lines.push(`pains.<key>: {"on": true, "sev": 1|2|3, "m": wie es heute läuft, einer von ${JSON.stringify(METHODS.map(m=>m.v))} (${METHODS.map(m=>m.v+"="+m.l).join(", ")}), "x": Zahl falls genannt, "n": was der Kunde dazu sagt, aus Kundensicht, "w": true nur wenn n ein wörtliches Zitat ist} mit key aus ${JSON.stringify(PAINS.map(p=>p.k+"="+p.l+(p.x?" (x = "+p.x.l+")":"")))}`);
+  return lines.join("\n");
+}
+async function runNotes(){
+  const text=$("#notes-in").value.trim();if(!text){toast("Bitte Text einfügen.");return}
+  const b=$("#mok");b.disabled=true;b.textContent="Claude liest …";
+  const prompt=`Extrahiere aus Notizen zu einem Verkaufsgespräch von EasyRep (Flottensoftware) strukturierte Angaben.
+Nimm nur auf, was im Text steht. Nichts erfinden, nichts schätzen. Unbekanntes weglassen.
+Texte auf Deutsch für die Schweiz, "ss" statt "ß".
+Antworte nur mit JSON der Form {"answers":{...},"pains":{...}}.
+
+Felder:
+${schemaText()}
+
+Text:
+"""${text}"""`;
+  try{
+    const r=await SAMPLE.json(prompt,{modelTier:"default"});
+    const props=proposeExtract(r||{});
+    cur.meta.notesRaw=(cur.meta.notesRaw||[]).concat([{at:Date.now(),text:text.slice(0,20000)}]).slice(-10);touch(["meta","notesRaw"]);
+    if(!props.length){closeModal();toast("Im Text wurde nichts Neues gefunden.");return}
+    showProposals(props);
+  }catch(e){
+    b.disabled=false;b.textContent="Vorschläge holen";
+    toast(e&&e.code==="rate_limited"?"Claude ist gerade ausgelastet. Bitte kurz warten.":"Claude konnte den Text nicht auswerten.");
+  }
+}
+/* Builds a list of proposed changes. Empty fields are pre-selected; anything that would overwrite is not. */
+function proposeExtract(r){
+  const out=[];const A=cur.answers;
+  const show=v=>Array.isArray(v)?v.join(", "):String(v??"");
+  Object.entries(r.answers||{}).forEach(([k,v])=>{const f=FIELD[k];if(!f||v===null||v===undefined||v===""||f.t==="date")return;
+    let nv;
+    if(f.t==="num"){const x=INT_FIELDS.has(k)?int(v):num(v);if(!x&&v!==0)return;nv=String(x)}
+    else if(f.t==="chips"){if(!f.o.includes(v))return;nv=v}
+    else if(f.t==="multi"){const arr=(Array.isArray(v)?v:[v]).filter(x=>f.o.includes(x));if(!arr.length)return;nv=[...new Set([...(Array.isArray(A[k])?A[k]:[]),...arr])]}
+    else nv=clean(v);
+    const old=A[k];if(show(old)===show(nv))return;
+    out.push({path:["answers",k],label:f.l,old:show(old),nv,shown:show(nv),sel:!has(old)||f.t==="multi"});
+  });
+  Object.entries(r.pains||{}).forEach(([k,v])=>{const p=PAINS.find(x=>x.k===k);if(!p||!v||!v.on)return;
+    const s=cur.pains[k]||{};const nv=Object.assign({},s,{on:true,sev:[1,2,3].includes(Number(v.sev))?Number(v.sev):(s.sev||2)});
+    if(METHODS.some(m=>m.v===v.m)&&p.pl) nv.m=v.m;
+    if(has(v.x)&&num(v.x)) nv.x=String(num(v.x));
+    if(has(v.n)){nv.n=clean(v.n);nv.w=!!v.w}
+    const desc=[`Stärke ${({1:"etwas",2:"deutlich",3:"stark"})[nv.sev]}`,nv.m?procLabel(nv.m):"",nv.x?`Zahl ${nv.x}`:"",nv.n?`«${nv.n}»`:""].filter(Boolean).join(", ");
+    const oldDesc=s.on?[`Stärke ${({1:"etwas",2:"deutlich",3:"stark"})[s.sev||2]}`,s.m?procLabel(s.m):"",s.x?`Zahl ${s.x}`:"",s.n?`«${s.n}»`:""].filter(Boolean).join(", "):"";
+    if(oldDesc===desc)return;
+    out.push({path:["pains",k],label:`Thema: ${p.l}`,old:oldDesc,nv,shown:desc,sel:!s.on||(!has(s.n)&&!has(s.x))});
+  });
+  return out;
+}
+function showProposals(props){
+  openModal(`<h2 id="modal-title">Vorschläge prüfen</h2><p style="margin:0">Angehakte Werte werden übernommen. Was ein bestehendes Feld überschreiben würde, ist nicht angehakt.</p>
+  <div class="props">${props.map((p,i)=>`<label class="prop" for="pp-${i}"><input type="checkbox" id="pp-${i}" ${p.sel?"checked":""}><span><b>${esc(p.label)}</b><br>${p.old?`<span class="note">Bisher: ${esc(p.old)}</span><br>`:""}${esc(p.shown)}</span></label>`).join("")}</div>
+  <div class="acts"><button class="link" id="mcancel">Abbrechen</button><button class="btn" id="mok">Übernehmen</button></div>`);
+  $("#mcancel").onclick=closeModal;
+  $("#mok").onclick=()=>{
+    const before={answers:clone(cur.answers),pains:clone(cur.pains)};
+    let n=0;props.forEach((p,i)=>{if($("#pp-"+i).checked){setPath(cur,p.path,clone(p.nv));touch(p.path);n++}});
+    closeModal();renderEditor();
+    if(n) toast(`${n} Angaben übernommen.`,{label:"Rückgängig",run:()=>{Object.keys(cur.answers).forEach(k=>{if(!(k in before.answers))before.answers[k]=""});Object.keys(cur.pains).forEach(k=>{if(!(k in before.pains))before.pains[k]={on:false,sev:0,m:"",x:"",n:"",w:false}});cur.answers=before.answers;cur.pains=before.pains;touch(["answers"]);touch(["pains"]);renderEditor();toast("Zurückgesetzt.")}});
+  };
+}
+
+/* ---------- start ---------- */
+$("#app").innerHTML=`<p class="note">Lädt …</p>`;
+initCaps();
+
+</script>
+</body>
+</html>
