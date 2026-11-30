@@ -277,7 +277,14 @@ label.link{cursor:pointer}
 <div id="minibar" class="hidden" aria-label="Kurzübersicht"></div>
 
 <script>
-const EXAMPLE={"answers": {"firma": "Beispiel: Muster Haustechnik AG", "kontakt": "Beispiel Inhaber", "rolle": "Inhaber oder GL", "branche": "Handwerk und Haustechnik", "ort": "Lenzburg AG", "standorte": "1", "aussendienst": "18", "fz_lw": "14", "fz_pw": "3", "fz_lkw": "", "fz_andere": "2", "fz_vor2008": "1", "km_jahr": "22000", "marken": ["VW", "Mercedes-Benz"], "antrieb": ["Diesel"], "besitz": "Gemischt", "zuteilung": "Fest pro Person", "nutzung": ["Einsätze bei Kunden", "Baustellen"], "gebiet": "Mehrere Kantone", "einsaetze": "3", "heim": "Bei Mitarbeitenden", "privat": "Teilweise", "tele": "Keine", "software": "bexio", "ziel": "Dass das Büro am Morgen weiss, wer wo ist, und kein Bus mehr wegen der Batterie stehen bleibt.", "entscheider": "Sitzt im Gespräch", "start": "In 1 bis 3 Monaten", "bedenken": ["Datenschutz und Team"], "naechster": "Testfahrzeug", "notizen": "Beispieldatensatz zum Ausprobieren. Kann gelöscht werden.", "show_calc": "Ja", "rep_name": "", "rep_mail": "", "rep_tel": "", "ausloeser": ["Fahrzeug ausgefallen", "Viele MFK-Termine"], "anlass_text": "Letzten Winter sind zwei Busse am Morgen nicht angesprungen, zwei Kunden haben sich beschwert.", "quelle": "Kunde hat angefragt", "champion": "Leiterin Disposition", "naechster_datum": "", "laufzeit": "", "kuendigung": ""}, "pains": {"verspaetung": {"on": true, "sev": 3, "x": "25", "n": "Unsere Disposition telefoniert jeden Morgen eine Stunde herum.", "m": "kopf"}, "ausfall": {"on": true, "sev": 2, "x": "4", "n": "Im Winter springt jeden Monat ein Bus nicht an."}, "termine": {"on": true, "sev": 2, "x": "2", "n": "", "m": "excel"}, "admin": {"on": true, "sev": 2, "x": "4", "n": "", "m": "papier"}}, "meta": {"status": "Gespräch geführt", "intro": "Danke für das offene Gespräch. Sie möchten, dass Ihr Büro am Morgen weiss, wer wo ist, und dass kein Bus mehr wegen der Batterie stehen bleibt. Genau dort setzt EasyRep an: mit der Live-Karte für die Disposition und Meldungen, bevor ein Fahrzeug ausfällt. Auf den nächsten Seiten sehen Sie, wie das bei Ihren 19 Fahrzeugen aussieht.", "history": [{"status": "Gespräch geführt", "at": 0}]}};
+/* Filled example analyses, one per industry, in the backup file format (folder beispiele/). Only loaded on request, a new analysis always starts empty. */
+const EXAMPLES = [
+  {branche:"Handwerk und Haustechnik", file:"beispiele/handwerk-haustechnik.json"},
+  {branche:"Spitex und Pflege", file:"beispiele/spitex-pflege.json"},
+  {branche:"Vermietung", file:"beispiele/vermietung.json"},
+  {branche:"Service und Logistik", file:"beispiele/service-logistik.json"},
+  {branche:"Bau", file:"beispiele/bau.json"}
+];
 /* ---------- prices and content: the standardized analysis ---------- */
 const PRICES = {int:35, srv:5, enterpriseFrom:100};
 const BRANCHEN = {
@@ -855,20 +862,21 @@ function renderList(){
       const next=has(A.naechster)?`${A.naechster}${has(A.naechster_datum)?", "+fmtDate(A.naechster_datum):""}`:"Noch offen";
       const owner=store.names[(i.meta&&i.meta.owner)||i.createdBy]||"";
       return `<a class="row" href="#a-${esc(i.id)}"><span><span class="firm">${esc(A.firma||"Ohne Namen")}</span><br><span class="sub">${esc([A.branche,A.ort,owner].filter(Boolean).join(", ")||"Noch keine Angaben")}</span></span><span>${statusPill(st(i))}</span><span class="c-n num">${nf(c.total)}</span><span><span class="pill ${fc} num">${s}</span></span><span class="c-chf num">${chf(itemValue(i))}</span><span class="c-by sub">${du?`<span class="pill ${du==="overdue"?"bad":"warn"}">${du==="overdue"?"Überfällig":"Heute"}</span> `:""}${esc(next)}</span></a>`}).join("")}
-  </div>`:`<div class="empty"><h2>${all.length?"Keine Analysen in diesem Filter":"Noch keine Analysen"}</h2><p>${all.length?"Wählen Sie oben einen anderen Filter.":"Starten Sie mit «Neue Analyse» und gehen Sie die Fragen im Gespräch von oben nach unten durch."}</p>${all.length?"":`<p style="margin:0"><button class="link" id="examplebtn">Beispiel laden</button> zeigt eine ausgefüllte Analyse mit Vorschlag.</p>`}</div>`}`;
+  </div>`:`<div class="empty"><h2>${all.length?"Keine Analysen in diesem Filter":"Noch keine Analysen"}</h2><p>${all.length?"Wählen Sie oben einen anderen Filter.":"Starten Sie mit «Neue Analyse» und gehen Sie die Fragen im Gespräch von oben nach unten durch."}</p>${all.length?"":`<p style="margin:0"><button class="link" id="examplebtn">Beispiel laden</button> zeigt eine ausgefüllte Analyse mit Vorschlag, eine pro Branche.</p>`}</div>`}`;
   const nb=$("#newbtn"); if(nb) nb.onclick=newAnalysis;
   $$(".filters .chip").forEach(b=>b.onclick=()=>{listFilter[b.dataset.f]=b.dataset.v;lsSet(LS_FILTER,listFilter);renderList()});
   const cb=$("#csvbtn"); if(cb) cb.onclick=exportCsv;
   const bb=$("#backupbtn"); if(bb) bb.onclick=exportBackup;
   const ib=$("#importfile"); if(ib) ib.onchange=importBackup;
-  const eb=$("#examplebtn"); if(eb) eb.onclick=loadExample;
+  const eb=$("#examplebtn"); if(eb) eb.onclick=exampleMenu;
+  const ebb=$("#examplebarbtn"); if(ebb) ebb.onclick=exampleMenu;
 }
 /* Everything lives in this browser only. The backup file is the safety net and the way to hand analyses to a colleague. */
 const LS_BACKUP="easyrep-bedarf-lastbackup";
 function backupBar(n){
   const last=lsGet(LS_BACKUP,0);
   const old=n>0&&(!last||Date.now()-last>7*86400000);
-  return `<div class="backupbar${old?" warn":""}"><span>Ihre Analysen sind nur in diesem Browser gespeichert. ${last?`Letzte Sicherung: ${esc(fmtDate(last))}.`:n?"Noch keine Sicherung.":""}</span><span class="bbtns">${n?`<button class="link" id="backupbtn">Sicherung speichern</button>`:""}<label class="link" for="importfile">Datei laden</label><input type="file" id="importfile" accept=".json,application/json" class="visually-hidden"></span></div>`;
+  return `<div class="backupbar${old?" warn":""}"><span>Ihre Analysen sind nur in diesem Browser gespeichert. ${last?`Letzte Sicherung: ${esc(fmtDate(last))}.`:n?"Noch keine Sicherung.":""}</span><span class="bbtns">${n?`<button class="link" id="backupbtn">Sicherung speichern</button>`:""}<label class="link" for="importfile">Datei laden</label><input type="file" id="importfile" accept=".json,application/json" class="visually-hidden">${n?`<button class="link" id="examplebarbtn">Beispiel laden</button>`:""}</span></div>`;
 }
 async function exportBackup(){
   const data={app:"easyrep-bedarfsanalyse",version:1,exportedAt:new Date().toISOString(),analyses:[...store.items.values()]};
@@ -898,8 +906,17 @@ async function importBackup(e){
     toast(`${added} neu, ${updated} aktualisiert${skipped?`, ${skipped} unverändert`:""}.`);
   }catch(err){toast("Die Datei konnte nicht gelesen werden. Wählen Sie eine Sicherung aus diesem Tool.")}
 }
-function loadExample(){
-  const ex=clone(EXAMPLE);ex.id="beispiel"+Date.now().toString(36);ex.createdAt=ex.updatedAt=Date.now();ex.meta.history=[{status:ex.meta.status,at:Date.now()}];
+function exampleMenu(){
+  openModal(`<h2 id="modal-title">Beispiel laden</h2><p style="margin:0">Eine ausgefüllte Analyse mit Vorschlag, erfunden zum Ausprobieren. Sie erscheint als neue Analyse in der Liste und kann gelöscht werden.</p><div class="chips" id="exchips">${EXAMPLES.map((x,i)=>`<button type="button" class="chip" data-ex="${i}">${esc(x.branche)}</button>`).join("")}</div><div class="acts"><button class="link" id="mcancel">Abbrechen</button></div>`);
+  $("#mcancel").onclick=closeModal;
+  $$("#exchips .chip").forEach(b=>b.onclick=()=>{closeModal();loadExample(EXAMPLES[+b.dataset.ex])});
+}
+async function loadExample(x){
+  let it;
+  try{const r=await fetch(x.file,{cache:"no-cache"});if(!r.ok)throw new Error(r.status);const d=await r.json();it=d&&Array.isArray(d.analyses)&&d.analyses[0]}catch(e){it=null}
+  if(!it||typeof it.answers!=="object"){toast("Das Beispiel konnte nicht geladen werden. Die Dateien liegen im Ordner «beispiele» und lassen sich auch mit «Datei laden» öffnen.");return}
+  const ex=clone(it);ex.id="beispiel"+Date.now().toString(36);ex.createdAt=ex.updatedAt=Date.now();
+  ex.meta=ex.meta||{};ex.meta.status=ex.meta.status||"Entwurf";ex.meta.owner=MY_ID||null;ex.meta.history=[{status:ex.meta.status,at:Date.now()}];
   const m=lsGet(LS_KEY,{});m[ex.id]=ex;lsSet(LS_KEY,m);loadLocal();location.hash="a-"+ex.id;
 }
 function newAnalysis(){

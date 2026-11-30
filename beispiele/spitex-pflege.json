@@ -1,0 +1,115 @@
+{
+ "app": "easyrep-bedarfsanalyse",
+ "version": 1,
+ "exportedAt": "2026-11-30T00:00:00.000Z",
+ "analyses": [
+  {
+   "id": "beispielspitex",
+   "answers": {
+    "show_calc": "Ja",
+    "rep_name": "",
+    "rep_mail": "",
+    "rep_tel": "",
+    "naechster_datum": "",
+    "laufzeit": "",
+    "kuendigung": "",
+    "firma": "Beispiel: Spitex Musterthal",
+    "kontakt": "Beispiel Geschäftsleiterin",
+    "rolle": "Inhaber oder GL",
+    "branche": "Spitex und Pflege",
+    "ort": "Burgdorf BE",
+    "anlass_text": "Die Krankenkasse hat bei einer Kontrolle Einsatzzeiten nachgefragt. Das Zusammensuchen auf Papier hat zwei Tage gedauert.",
+    "ausloeser": [
+     "Neuer Standort oder mehr Personal"
+    ],
+    "quelle": "Empfehlung",
+    "fz_lw": "1",
+    "fz_pw": "22",
+    "fz_lkw": "",
+    "fz_andere": "",
+    "fz_vor2008": "0",
+    "km_jahr": "15000",
+    "marken": [
+     "Toyota",
+     "Renault"
+    ],
+    "antrieb": [
+     "Benzin",
+     "Hybrid",
+     "Elektro"
+    ],
+    "besitz": "Leasing",
+    "zuteilung": "Pool",
+    "standorte": "2",
+    "nutzung": [
+     "Einsätze bei Kunden"
+    ],
+    "gebiet": "Region",
+    "privat": "Nicht erlaubt",
+    "heim": "Am Betrieb",
+    "einsaetze": "8",
+    "aussendienst": "40",
+    "ziel": "Dass die Einsatzleitung sieht, wo die Pflegenden unterwegs sind, und dass Fahrten und Einsatzzeiten ohne Zettel belegt sind.",
+    "entscheider": "Weitere Person",
+    "entscheider_name": "Präsidium des Vorstands",
+    "tele": "Keine",
+    "start": "In 1 bis 3 Monaten",
+    "bedenken": [
+     "Datenschutz und Team",
+     "Aufwand der Einführung"
+    ],
+    "naechster": "Demo in der App",
+    "ablauf": "Im Gremium oder VR",
+    "champion": "Leiterin Einsatzplanung",
+    "kriterien": [
+     "Datenschutz",
+     "Einfache Bedienung",
+     "Schweizer Anbieter"
+    ],
+    "konkurrenz": [
+     "Bleibt bei Excel oder Papier"
+    ],
+    "notizen": "Beispieldatensatz zum Ausprobieren. Kann gelöscht werden."
+   },
+   "pains": {
+    "verspaetung": {
+     "on": true,
+     "sev": 2,
+     "x": "30",
+     "n": "Angehörige rufen an und fragen, wann die Pflegerin kommt. Wir wissen es oft selbst nicht.",
+     "m": "kopf"
+    },
+    "nachweis": {
+     "on": true,
+     "sev": 3,
+     "n": "Wann wir bei einer Klientin waren, steht heute auf Zetteln. Bei Rückfragen der Krankenkasse suchen wir lange.",
+     "m": "papier"
+    },
+    "admin": {
+     "on": true,
+     "sev": 2,
+     "x": "6",
+     "n": "Die Kilometer trägt jede Person am Monatsende von Hand nach.",
+     "m": "excel"
+    },
+    "termine": {
+     "on": true,
+     "sev": 1,
+     "x": "1",
+     "n": "",
+     "m": "excel"
+    }
+   },
+   "meta": {
+    "status": "Gespräch geführt",
+    "intro": "Danke für das offene Gespräch. Sie möchten, dass Ihre Einsatzleitung sieht, wo die Pflegenden unterwegs sind, und dass Fahrten und Einsatzzeiten ohne Zettel belegt sind. Genau dort setzt EasyRep an: mit Fahrten als Nachweis, einer Live-Karte für die Einsatzleitung und einem Fahrtenbuch, das sich selbst schreibt. Auf den nächsten Seiten sehen Sie, wie das bei Ihren 23 Fahrzeugen aussieht.",
+    "history": [
+     {
+      "status": "Gespräch geführt",
+      "at": 0
+     }
+    ]
+   }
+  }
+ ]
+}

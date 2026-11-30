@@ -1,0 +1,117 @@
+{
+ "app": "easyrep-bedarfsanalyse",
+ "version": 1,
+ "exportedAt": "2026-11-30T00:00:00.000Z",
+ "analyses": [
+  {
+   "id": "beispielbau",
+   "answers": {
+    "show_calc": "Ja",
+    "rep_name": "",
+    "rep_mail": "",
+    "rep_tel": "",
+    "naechster_datum": "",
+    "laufzeit": "",
+    "kuendigung": "",
+    "firma": "Beispiel: Muster Bau AG",
+    "kontakt": "Beispiel Bauführer",
+    "rolle": "Fuhrpark",
+    "branche": "Bau",
+    "ort": "Visp VS",
+    "anlass_text": "Im Frühling wurde über das Wochenende ein Anhänger mit Werkzeug von einer Baustelle gestohlen.",
+    "ausloeser": [
+     "Unfall oder Schaden",
+     "Versicherung wird teurer"
+    ],
+    "quelle": "Werkstatt-Partner",
+    "fz_lw": "16",
+    "fz_pw": "5",
+    "fz_lkw": "4",
+    "fz_andere": "12",
+    "fz_vor2008": "3",
+    "km_jahr": "18000",
+    "marken": [
+     "VW",
+     "Mercedes-Benz",
+     "Iveco",
+     "Toyota"
+    ],
+    "antrieb": [
+     "Diesel"
+    ],
+    "besitz": "Kauf",
+    "zuteilung": "Gemischt",
+    "standorte": "1",
+    "nutzung": [
+     "Baustellen",
+     "Interne Fahrten"
+    ],
+    "gebiet": "Region",
+    "privat": "Teilweise",
+    "heim": "Beides",
+    "einsaetze": "2",
+    "aussendienst": "45",
+    "ziel": "Dass Fahrzeuge, Anhänger und Maschinen nicht mehr verschwinden und wir sehen, was auf welcher Baustelle steht.",
+    "entscheider": "Weitere Person",
+    "entscheider_name": "Inhaber",
+    "tele": "Keine",
+    "start": "In 1 bis 3 Monaten",
+    "bedenken": [
+     "Kosten",
+     "Passt es zu unseren Fahrzeugen?"
+    ],
+    "naechster": "Abschlusstermin vor Ort",
+    "ablauf": "Direkt nach dem Gespräch",
+    "kriterien": [
+     "Preis",
+     "Persönlicher Support"
+    ],
+    "konkurrenz": [
+     "Mit nichts"
+    ],
+    "notizen": "Beispieldatensatz zum Ausprobieren. Kann gelöscht werden."
+   },
+   "pains": {
+    "sicherheit": {
+     "on": true,
+     "sev": 3,
+     "n": "Ein Anhänger mit Werkzeug war nach dem Wochenende einfach weg."
+    },
+    "ausfall": {
+     "on": true,
+     "sev": 2,
+     "x": "3",
+     "n": "Im Winter springt am Morgen immer wieder ein Fahrzeug nicht an, dann wartet die ganze Equipe."
+    },
+    "auslastung": {
+     "on": true,
+     "sev": 2,
+     "n": "Wir mieten Lieferwagen dazu, obwohl eigene irgendwo auf einer Baustelle stehen."
+    },
+    "werkstatt": {
+     "on": true,
+     "sev": 1,
+     "x": "2200",
+     "n": "",
+     "m": "kopf"
+    },
+    "kosten": {
+     "on": true,
+     "sev": 1,
+     "n": "",
+     "m": "excel"
+    }
+   },
+   "meta": {
+    "status": "Gespräch geführt",
+    "intro": "Danke für das offene Gespräch. Sie möchten, dass Fahrzeuge, Anhänger und Maschinen nicht mehr verschwinden und Sie sehen, was auf welcher Baustelle steht. Genau dort setzt EasyRep an: mit Meldungen, wenn etwas ohne Zündung bewegt wird, einem Überblick über Standorte und Auslastung und Warnungen, bevor ein Fahrzeug ausfällt. Auf den nächsten Seiten sehen Sie, wie das bei Ihren 37 Fahrzeugen und Geräten aussieht.",
+    "history": [
+     {
+      "status": "Gespräch geführt",
+      "at": 0
+     }
+    ]
+   }
+  }
+ ]
+}

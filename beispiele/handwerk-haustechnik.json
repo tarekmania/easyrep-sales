@@ -1,0 +1,105 @@
+{
+ "app": "easyrep-bedarfsanalyse",
+ "version": 1,
+ "exportedAt": "2026-11-30T00:00:00.000Z",
+ "analyses": [
+  {
+   "id": "beispielhandwerk",
+   "answers": {
+    "firma": "Beispiel: Muster Haustechnik AG",
+    "kontakt": "Beispiel Inhaber",
+    "rolle": "Inhaber oder GL",
+    "branche": "Handwerk und Haustechnik",
+    "ort": "Lenzburg AG",
+    "standorte": "1",
+    "aussendienst": "18",
+    "fz_lw": "14",
+    "fz_pw": "3",
+    "fz_lkw": "",
+    "fz_andere": "2",
+    "fz_vor2008": "1",
+    "km_jahr": "22000",
+    "marken": [
+     "VW",
+     "Mercedes-Benz"
+    ],
+    "antrieb": [
+     "Diesel"
+    ],
+    "besitz": "Gemischt",
+    "zuteilung": "Fest pro Person",
+    "nutzung": [
+     "Einsätze bei Kunden",
+     "Baustellen"
+    ],
+    "gebiet": "Mehrere Kantone",
+    "einsaetze": "3",
+    "heim": "Bei Mitarbeitenden",
+    "privat": "Teilweise",
+    "tele": "Keine",
+    "software": "bexio",
+    "ziel": "Dass das Büro am Morgen weiss, wer wo ist, und kein Bus mehr wegen der Batterie stehen bleibt.",
+    "entscheider": "Sitzt im Gespräch",
+    "start": "In 1 bis 3 Monaten",
+    "bedenken": [
+     "Datenschutz und Team"
+    ],
+    "naechster": "Testfahrzeug",
+    "notizen": "Beispieldatensatz zum Ausprobieren. Kann gelöscht werden.",
+    "show_calc": "Ja",
+    "rep_name": "",
+    "rep_mail": "",
+    "rep_tel": "",
+    "ausloeser": [
+     "Fahrzeug ausgefallen",
+     "Viele MFK-Termine"
+    ],
+    "anlass_text": "Letzten Winter sind zwei Busse am Morgen nicht angesprungen, zwei Kunden haben sich beschwert.",
+    "quelle": "Kunde hat angefragt",
+    "champion": "Leiterin Disposition",
+    "naechster_datum": "",
+    "laufzeit": "",
+    "kuendigung": ""
+   },
+   "pains": {
+    "verspaetung": {
+     "on": true,
+     "sev": 3,
+     "x": "25",
+     "n": "Unsere Disposition telefoniert jeden Morgen eine Stunde herum.",
+     "m": "kopf"
+    },
+    "ausfall": {
+     "on": true,
+     "sev": 2,
+     "x": "4",
+     "n": "Im Winter springt jeden Monat ein Bus nicht an."
+    },
+    "termine": {
+     "on": true,
+     "sev": 2,
+     "x": "2",
+     "n": "",
+     "m": "excel"
+    },
+    "admin": {
+     "on": true,
+     "sev": 2,
+     "x": "4",
+     "n": "",
+     "m": "papier"
+    }
+   },
+   "meta": {
+    "status": "Gespräch geführt",
+    "intro": "Danke für das offene Gespräch. Sie möchten, dass Ihr Büro am Morgen weiss, wer wo ist, und dass kein Bus mehr wegen der Batterie stehen bleibt. Genau dort setzt EasyRep an: mit der Live-Karte für die Disposition und Meldungen, bevor ein Fahrzeug ausfällt. Auf den nächsten Seiten sehen Sie, wie das bei Ihren 19 Fahrzeugen aussieht.",
+    "history": [
+     {
+      "status": "Gespräch geführt",
+      "at": 0
+     }
+    ]
+   }
+  }
+ ]
+}
