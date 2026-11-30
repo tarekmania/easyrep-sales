@@ -1,0 +1,117 @@
+{
+ "app": "easyrep-bedarfsanalyse",
+ "version": 1,
+ "exportedAt": "2026-11-30T00:00:00.000Z",
+ "analyses": [
+  {
+   "id": "beispiellogistik",
+   "answers": {
+    "show_calc": "Ja",
+    "rep_name": "",
+    "rep_mail": "",
+    "rep_tel": "",
+    "naechster_datum": "",
+    "laufzeit": "",
+    "kuendigung": "",
+    "firma": "Beispiel: Muster Kurier und Service AG",
+    "kontakt": "Beispiel Leiter Disposition",
+    "rolle": "Disposition",
+    "branche": "Service und Logistik",
+    "ort": "Kriens LU",
+    "anlass_text": "Die Kunden wollen eine Ankunftszeit. Heute ruft die Disposition dafür jeden Fahrer einzeln an.",
+    "ausloeser": [
+     "Flotte wird erneuert",
+     "Fahrzeug ausgefallen"
+    ],
+    "quelle": "Kunde hat angefragt",
+    "fz_lw": "30",
+    "fz_pw": "4",
+    "fz_lkw": "2",
+    "fz_andere": "",
+    "fz_vor2008": "0",
+    "km_jahr": "45000",
+    "marken": [
+     "Mercedes-Benz",
+     "Iveco",
+     "Renault"
+    ],
+    "antrieb": [
+     "Diesel",
+     "Elektro"
+    ],
+    "besitz": "Leasing",
+    "zuteilung": "Gemischt",
+    "standorte": "1",
+    "nutzung": [
+     "Lieferungen und Touren"
+    ],
+    "gebiet": "Ganze Schweiz",
+    "privat": "Nicht erlaubt",
+    "heim": "Am Betrieb",
+    "einsaetze": "12",
+    "aussendienst": "34",
+    "ziel": "Dass die Disposition Ankunftszeiten nennen kann, ohne anzurufen, und dass wir sehen, welches Fahrzeug wie viel Treibstoff braucht.",
+    "entscheider": "Weitere Person",
+    "entscheider_name": "Geschäftsführer",
+    "tele": "Keine",
+    "start": "Sofort",
+    "bedenken": [
+     "Datenschutz und Team",
+     "Passt es zu unseren Fahrzeugen?"
+    ],
+    "naechster": "Testfahrzeug",
+    "ablauf": "Nach einem Test",
+    "champion": "Leiter Disposition",
+    "kriterien": [
+     "Einfache Bedienung",
+     "Schnelle Einführung",
+     "Persönlicher Support"
+    ],
+    "konkurrenz": [
+     "Hersteller-Telematik"
+    ],
+    "oem": "Unklar",
+    "notizen": "Beispieldatensatz zum Ausprobieren. Kann gelöscht werden."
+   },
+   "pains": {
+    "verspaetung": {
+     "on": true,
+     "sev": 3,
+     "x": "60",
+     "n": "Kunden rufen an und wollen wissen, wann die Lieferung kommt. Wir müssen jedes Mal den Fahrer anrufen.",
+     "m": "kopf"
+    },
+    "treibstoff": {
+     "on": true,
+     "sev": 3,
+     "x": "14000",
+     "n": "Die Tankkarten-Abrechnung prüft jemand im Büro einen halben Tag pro Monat.",
+     "m": "papier"
+    },
+    "ausfall": {
+     "on": true,
+     "sev": 2,
+     "x": "6",
+     "n": "Wenn ein Lieferwagen auf der Tour stehen bleibt, verschieben sich alle Lieferungen danach."
+    },
+    "werkstatt": {
+     "on": true,
+     "sev": 1,
+     "x": "2400",
+     "n": "",
+     "m": "kopf"
+    }
+   },
+   "meta": {
+    "status": "Gespräch geführt",
+    "intro": "Danke für das offene Gespräch. Sie möchten, dass Ihre Disposition Ankunftszeiten nennen kann, ohne die Fahrer anzurufen, und dass Sie sehen, welches Fahrzeug wie viel Treibstoff braucht. Genau dort setzt EasyRep an: mit der Live-Karte für die Disposition, Tankbelegen, die den Fahrzeugen zugeordnet werden, und Meldungen, bevor ein Fahrzeug ausfällt. Auf den nächsten Seiten sehen Sie, wie das bei Ihren 36 Fahrzeugen aussieht.",
+    "history": [
+     {
+      "status": "Gespräch geführt",
+      "at": 0
+     }
+    ]
+   }
+  }
+ ]
+}

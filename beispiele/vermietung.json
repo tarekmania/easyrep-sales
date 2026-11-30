@@ -1,0 +1,110 @@
+{
+ "app": "easyrep-bedarfsanalyse",
+ "version": 1,
+ "exportedAt": "2026-11-30T00:00:00.000Z",
+ "analyses": [
+  {
+   "id": "beispielvermietung",
+   "answers": {
+    "show_calc": "Ja",
+    "rep_name": "",
+    "rep_mail": "",
+    "rep_tel": "",
+    "naechster_datum": "",
+    "laufzeit": "",
+    "kuendigung": "",
+    "firma": "Beispiel: Muster Mietwagen AG",
+    "kontakt": "Beispiel Inhaber",
+    "rolle": "Inhaber oder GL",
+    "branche": "Vermietung",
+    "ort": "Winterthur ZH",
+    "anlass_text": "Ein vermieteter Lieferwagen stand zwei Wochen im Ausland. Gemerkt haben wir es erst bei der Rückgabe.",
+    "ausloeser": [
+     "Vertrag mit Anbieter läuft aus",
+     "Unfall oder Schaden"
+    ],
+    "quelle": "Auf unsere Nachricht",
+    "fz_lw": "24",
+    "fz_pw": "12",
+    "fz_lkw": "",
+    "fz_andere": "6",
+    "fz_vor2008": "0",
+    "km_jahr": "30000",
+    "marken": [
+     "Ford",
+     "Renault",
+     "Fiat"
+    ],
+    "antrieb": [
+     "Diesel",
+     "Benzin"
+    ],
+    "besitz": "Leasing",
+    "zuteilung": "Pool",
+    "standorte": "2",
+    "nutzung": [
+     "Vermietung an Dritte"
+    ],
+    "gebiet": "Auch Ausland",
+    "heim": "Am Betrieb",
+    "ziel": "Dass wir jederzeit wissen, wo jedes Mietfahrzeug steht, und Service und MFK nicht mehr in der Excel-Liste untergehen.",
+    "entscheider": "Sitzt im Gespräch",
+    "tele": "Ja",
+    "tele_anbieter": "Einfacher GPS-Tracker, nur Standort",
+    "vertrag_bis": "Juni 2027",
+    "start": "In 1 bis 3 Monaten",
+    "bedenken": [
+     "Laufender Vertrag",
+     "Kosten"
+    ],
+    "naechster": "Offerte",
+    "ablauf": "Nach Offertvergleich",
+    "kriterien": [
+     "Preis",
+     "Schnelle Einführung",
+     "Schnittstellen"
+    ],
+    "konkurrenz": [
+     "Anderer Telematik-Anbieter"
+    ],
+    "notizen": "Beispieldatensatz zum Ausprobieren. Kann gelöscht werden."
+   },
+   "pains": {
+    "sicherheit": {
+     "on": true,
+     "sev": 3,
+     "n": "Ein Lieferwagen stand zwei Wochen im Ausland, und wir haben es erst bei der Rückgabe gemerkt."
+    },
+    "auslastung": {
+     "on": true,
+     "sev": 2,
+     "n": "Am Wochenende ist alles weg, unter der Woche stehen die Personenwagen auf dem Hof."
+    },
+    "termine": {
+     "on": true,
+     "sev": 2,
+     "x": "3",
+     "n": "Bei so vielen Rückgaben geht ein MFK-Termin schnell vergessen.",
+     "m": "excel"
+    },
+    "werkstatt": {
+     "on": true,
+     "sev": 2,
+     "x": "1800",
+     "n": "",
+     "m": "kopf"
+    }
+   },
+   "meta": {
+    "status": "Gespräch geführt",
+    "intro": "Danke für das offene Gespräch. Sie möchten jederzeit wissen, wo jedes Mietfahrzeug steht, und Service und MFK nicht mehr in einer Liste suchen. Genau dort setzt EasyRep an: mit Meldungen, wenn ein Fahrzeug ein Gebiet verlässt, einem Blick auf die Auslastung und einem Wartungsplan mit Erinnerung. Auf den nächsten Seiten sehen Sie, wie das bei Ihren 42 Fahrzeugen aussieht.",
+    "history": [
+     {
+      "status": "Gespräch geführt",
+      "at": 0
+     }
+    ]
+   }
+  }
+ ]
+}

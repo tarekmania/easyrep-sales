@@ -12,6 +12,7 @@ Internes Verkaufstool der EasyRep AG: standardisierte Bedarfsanalyse im Kundenge
 - `index.html`: das ganze Tool
 - `vendor/pdfmake.min.js`, `vendor/fonts.js`: PDF-Erzeugung mit eingebetteter Schrift
 - `vendor/xlsx.full.min.js`: Fahrzeuglisten aus Excel lesen
+- `beispiele/*.json`: eine ausgefüllte, erfundene Beispielanalyse pro Branche im Format der Sicherung. In der Liste über «Beispiel laden», oder direkt mit «Datei laden». Eine neue Analyse startet immer leer.
 
 ## Hosting
 
@@ -19,4 +20,4 @@ GitHub Pages, Branch `main`, Ordner `/ (root)`. Die Seite ist für Suchmaschinen
 
 ## Preise und Inhalte anpassen
 
-In `index.html`: `PRICES` (Standardpreise), `PAINS` (Themen, Fragen, Lösungstexte), `SECTIONS` (Fragen im Gespräch), `ASSUME` (Annahmen fürs Rechenbeispiel), `INDUSTRY_FIRST` (Reihenfolge der Themen pro Branche).
+In `index.html`: `PRICES` (Standardpreise), `PAINS` (Themen, Fragen, Lösungstexte), `SECTIONS` (Fragen im Gespräch), `ASSUME` (Annahmen fürs Rechenbeispiel), `INDUSTRY_FIRST` (Reihenfolge der Themen pro Branche), `EXAMPLES` (Beispieldateien pro Branche).
