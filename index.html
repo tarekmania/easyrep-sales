@@ -293,6 +293,7 @@ const BRANCHEN = {
   "Vermietung": "Wo jedes Fahrzeug steht und in welchem Zustand.",
   "Service und Logistik": "Weniger Standzeit und weniger Telefonate mit der Garage.",
   "Bau": "Fahrzeuge und Material dort, wo die Baustelle sie braucht.",
+  "Metall- und Stahlbau": "Gestelle und Material finden, ohne die Baustellen abzutelefonieren.",
   "Andere": ""
 };
 /* Which topics the rep should ask first, per industry. A starting order, to be adjusted with the stats view. */
@@ -301,7 +302,8 @@ const INDUSTRY_FIRST = {
   "Spitex und Pflege": ["verspaetung","nachweis","admin","termine","ausfall"],
   "Vermietung": ["sicherheit","auslastung","termine","werkstatt","kosten"],
   "Service und Logistik": ["verspaetung","ausfall","werkstatt","treibstoff","auslastung"],
-  "Bau": ["sicherheit","ausfall","auslastung","werkstatt","kosten"]
+  "Bau": ["sicherheit","ausfall","material","auslastung","werkstatt"],
+  "Metall- und Stahlbau": ["material","sicherheit","verspaetung","ausfall","kosten"]
 };
 const METHODS = [
   {v:"nicht", l:"Gar nicht"},
@@ -379,6 +381,13 @@ const PAINS = [
    dl:"Es ist unklar, welche Fahrzeuge wirklich gebraucht werden und welche oft stehen.",
    st:"Auslastung und Standzeiten",
    s:"Sie sehen, welche Fahrzeuge wie oft fahren und wie lange sie stehen. Das ist die Grundlage, um Fahrzeuge besser zu verteilen oder eines einzusparen."},
+  {k:"material", l:"Gestelle und Behälter auf Baustellen verschwinden",
+   q:"Wie viele Transportgestelle, Container oder Behälter haben Sie draussen? Wie finden Sie heute heraus, wo sie stehen und wann sie zurückkommen?",
+   x:{l:"Gestelle, Container oder Behälter", u:""},
+   dl:"Gestelle und Behälter bleiben nach dem Einsatz auf Baustellen stehen. Wo sie sind, erfährt das Büro erst durch Anrufe, und manche fehlen, wenn sie gebraucht werden.",
+   st:"EasyRep Assets für Gestelle und Behälter",
+   s:"Ein kleiner Tracker mit eigener Batterie, ohne Stromanschluss, sitzt am Gestell. Die Übersicht zeigt pro Baustelle, welche Gestelle dort stehen und seit wie vielen Tagen. Wird ein Gestell nachts, am Wochenende oder direkt von einer Baustelle zur nächsten bewegt, kommt sofort eine Meldung; alles andere steht einmal am Tag in einem Bericht. Eine Rückgabefrist lässt sich pro Gestell setzen, wo sie gebraucht wird.",
+   y:x=>`Bei rund ${nf(x)} Gestellen und Behältern sehen Sie jeden Morgen, wo sie stehen, ohne eine Baustelle anzurufen.`},
   {k:"nachweis", l:"Einsätze bei Kunden schwer belegbar", pk:"zeit", pl:"Arbeitszeit und Einsatznachweise", pe:"Fahrten als Nachweis, Stempeln in der App",
    q:"Wie belegen Sie heute, wann jemand beim Kunden war?",
    dl:"Wann jemand beim Kunden angekommen und wieder abgefahren ist, lässt sich im Nachhinein schwer belegen.",
