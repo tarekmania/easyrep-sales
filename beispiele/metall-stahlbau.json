@@ -1,0 +1,109 @@
+{
+ "app": "easyrep-bedarfsanalyse",
+ "version": 1,
+ "exportedAt": "2026-11-30T00:00:00.000Z",
+ "analyses": [
+  {
+   "id": "beispielmetallbau",
+   "answers": {
+    "show_calc": "Ja",
+    "rep_name": "",
+    "rep_mail": "",
+    "rep_tel": "",
+    "naechster_datum": "",
+    "laufzeit": "",
+    "kuendigung": "",
+    "firma": "Beispiel: Muster Metallbau AG",
+    "kontakt": "Beispiel Leiter Montage",
+    "rolle": "Inhaber oder GL",
+    "branche": "Metall- und Stahlbau",
+    "ort": "Sursee LU",
+    "anlass_text": "Vor der Montage einer Fassade fehlten acht Glasgestelle. Zwei Tage lang wurden Baustellen abtelefoniert, drei Gestelle sind bis heute nicht aufgetaucht.",
+    "ausloeser": [
+     "Unfall oder Schaden"
+    ],
+    "quelle": "Auf unsere Nachricht",
+    "fz_lw": "9",
+    "fz_pw": "3",
+    "fz_lkw": "2",
+    "fz_andere": "4",
+    "fz_vor2008": "1",
+    "km_jahr": "22000",
+    "marken": [
+     "VW",
+     "Mercedes-Benz",
+     "Iveco"
+    ],
+    "antrieb": [
+     "Diesel"
+    ],
+    "besitz": "Kauf",
+    "zuteilung": "Gemischt",
+    "standorte": "1",
+    "nutzung": [
+     "Baustellen",
+     "Interne Fahrten"
+    ],
+    "gebiet": "Region",
+    "privat": "Teilweise",
+    "heim": "Beides",
+    "einsaetze": "2",
+    "aussendienst": "45",
+    "ziel": "Jeden Morgen wissen, auf welcher Baustelle welche Gestelle stehen, und sie zurückholen, bevor sie fehlen.",
+    "entscheider": "Sitzt im Gespräch",
+    "entscheider_name": "",
+    "tele": "Keine",
+    "start": "Sofort",
+    "bedenken": [
+     "Kosten",
+     "Passt es zu unseren Fahrzeugen?"
+    ],
+    "naechster": "Offerte",
+    "ablauf": "Direkt nach dem Gespräch",
+    "kriterien": [
+     "Einfache Bedienung",
+     "Preis",
+     "Persönlicher Support"
+    ],
+    "konkurrenz": [
+     "Mit nichts"
+    ],
+    "notizen": "Beispieldatensatz zum Ausprobieren. Kann gelöscht werden."
+   },
+   "pains": {
+    "material": {
+     "on": true,
+     "sev": 3,
+     "x": "120",
+     "n": "Rund 120 Transport- und Glasgestelle sind draussen. Wo sie stehen, weiss nur, wer sie zuletzt abgeladen hat."
+    },
+    "sicherheit": {
+     "on": true,
+     "sev": 2,
+     "n": "Gestelle werden von anderen Firmen auf der Baustelle mitgenommen oder umgestellt."
+    },
+    "verspaetung": {
+     "on": true,
+     "sev": 1,
+     "n": "Wenn Gestelle fehlen, startet die Montage später und die Equipe wartet."
+    },
+    "kosten": {
+     "on": true,
+     "sev": 1,
+     "n": "",
+     "m": "excel"
+    }
+   },
+   "meta": {
+    "status": "Gespräch geführt",
+    "intro": "Danke für das offene Gespräch. Sie möchten jeden Morgen wissen, auf welcher Baustelle welche Gestelle stehen, und sie zurückholen, bevor sie fehlen. Genau dort setzt EasyRep Assets an: ein kleiner Tracker mit eigener Batterie an jedem Gestell, eine Übersicht pro Baustelle und eine Meldung, wenn ein Gestell unerwartet bewegt wird. Auf den nächsten Seiten sehen Sie, wie das bei Ihren rund 120 Gestellen aussieht.",
+    "history": [
+     {
+      "status": "Gespräch geführt",
+      "at": 0
+     }
+    ]
+   }
+  }
+ ]
+}
