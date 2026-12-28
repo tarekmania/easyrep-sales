@@ -287,7 +287,8 @@ const EXAMPLES = [
   {branche:"Metall- und Stahlbau", file:"beispiele/metall-stahlbau.json"}
 ];
 /* ---------- prices and content: the standardized analysis ---------- */
-const PRICES = {int:35, srv:5, enterpriseFrom:100};
+/* asset: price per tracker on a rack or container and month. null = not set; the proposal then says «gemäss Offerte». */
+const PRICES = {int:35, srv:5, asset:null, enterpriseFrom:100};
 const BRANCHEN = {
   "Handwerk und Haustechnik": "Monteure pünktlich beim Kunden, Fahrzeuge einsatzbereit.",
   "Spitex und Pflege": "Touren planbar, Fahrzeuge zuverlässig, Daten geschützt.",
@@ -466,6 +467,9 @@ const SECTIONS = [
     {k:"preis_int", t:"num", l:"Preis Intelligence pro Fahrzeug und Monat", u:"CHF", ph:String(PRICES.int)},
     {k:"preis_srv", t:"num", l:"Preis Service pro Fahrzeug und Monat", u:"CHF", ph:String(PRICES.srv)},
     {k:"aktivierung", t:"num", l:"Aktivierungsgebühr pro Fahrzeug, einmalig", u:"CHF", ph:"fehlt noch"},
+    {k:"n_asset", t:"num", l:"Gestelle und Behälter mit Tracker (EasyRep Assets)"},
+    {k:"preis_asset", t:"num", l:"Preis Assets pro Tracker und Monat", u:"CHF", ph:PRICES.asset===null?"fehlt noch":String(PRICES.asset)},
+    {k:"geraet_asset", t:"num", l:"Tracker und Montage pro Stück, einmalig", u:"CHF", ph:"leer: gemäss Offerte"},
     {k:"laufzeit", t:"text", l:"Vertragsdauer", ph:"z. B. 12 Monate"},
     {k:"kuendigung", t:"text", l:"Kündigungsfrist", ph:"z. B. 3 Monate auf Ende der Laufzeit"},
     {k:"gueltig", t:"text", l:"Angebot gültig bis", ph:"leer: 30 Tage ab Vorschlag"},
@@ -551,7 +555,12 @@ function calc(a){
   const nSrv=has(A.n_srv)?int(A.n_srv):other;
   const pInt=has(A.preis_int)?num(A.preis_int):PRICES.int;
   const pSrv=has(A.preis_srv)?num(A.preis_srv):PRICES.srv;
-  const monthly=nInt*pInt+nSrv*pSrv;
+  const nAsset=has(A.n_asset)?int(A.n_asset):(painOn(a,"material")?int(P.material.x):0);
+  const pAsset=has(A.preis_asset)?num(A.preis_asset):PRICES.asset;
+  const assetMonthly=pAsset===null?0:nAsset*pAsset;
+  const assetOnce=nAsset>0&&has(A.geraet_asset)?num(A.geraet_asset)*nAsset:null;
+  const vehicleYear=(nInt*pInt+nSrv*pSrv)*12;
+  const monthly=vehicleYear/12+assetMonthly;
   const yearCost=monthly*12;
   const enterprise=(nInt+nSrv+nCheck)>=PRICES.enterpriseFrom;
   const act=has(A.aktivierung)?num(A.aktivierung)*(nInt+nCheck):null;
@@ -571,7 +580,19 @@ function calc(a){
   if(painOn(a,"werkstatt")&&x("werkstatt")>0&&road>0){const base=x("werkstatt")*road;levers.push({k:"werkstatt",l:"Besser vergleichbare Werkstattofferten",basis:`${nf(road)} Fahrzeuge × ${chf(x("werkstatt"))} pro Jahr`,base,pct:g("pct_werkstatt"),v:base*g("pct_werkstatt")/100})}
   const save=levers.reduce((s,l)=>s+l.v,0);
   const perDay=pInt*12/365;
-  return {road,other,total,nInt,nCheck,nSrv,pInt,pSrv,monthly,yearCost,enterprise,act,levers,save,net:save-yearCost,perDay,ausfallkosten:g("ausfallkosten")};
+  return {road,other,total,nInt,nCheck,nSrv,pInt,pSrv,monthly,yearCost,enterprise,act,levers,save,nAsset,pAsset,assetMonthly,assetOnce,vehicleYear,net:save-vehicleYear,perDay,ausfallkosten:g("ausfallkosten")};
+}
+/* The cost line of «Auf einen Blick»: vehicles, trackers on racks, and what is still open. */
+function costGlance(c){
+  const veh=c.nInt+c.nSrv, priced=c.nAsset>0&&c.pAsset!==null;
+  const what=[veh||!c.nAsset?`${nf(veh)} Fahrzeuge`:"",priced?`${nf(c.nAsset)} Gestelle und Behälter`:""].filter(Boolean).join(" und ");
+  const v=[];
+  if(what) v.push(`${chf(c.monthly)} pro Monat für ${what}${c.nCheck?`, dazu ${nf(c.nCheck)} nach Prüfung`:""}`);
+  if(c.nAsset&&!priced) v.push(`Tracker für ${nf(c.nAsset)} Gestelle und Behälter gemäss Offerte`);
+  const once=[c.act!==null&&c.nInt+c.nCheck>0?`${chf(c.act)} Aktivierung`:"",c.assetOnce!==null?`${chf(c.assetOnce)} für Tracker`:""].filter(Boolean);
+  if(once.length) v.push(`Einmalig ${once.join(" und ")}`);
+  if(c.act===null&&(c.nInt+c.nCheck>0||!c.nAsset)) v.push("Einmalige Aktivierung gemäss Offerte");
+  return v;
 }
 /* Fit score out of 100. Unknown counts as 0. Weights are a starting point; the stats view shows how well they separate won from lost. */
 function scoreParts(a,c){
@@ -613,7 +634,8 @@ function openPoints(a,c){
 }
 function proposalGaps(a,c){
   const A=a.answers||{}, g=[];
-  if(!has(A.aktivierung)) g.push("Aktivierungsgebühr fehlt. Im Vorschlag steht sonst «gemäss Offerte».");
+  if(!has(A.aktivierung)&&(c.nInt+c.nCheck>0||!c.nAsset)) g.push("Aktivierungsgebühr fehlt. Im Vorschlag steht sonst «gemäss Offerte».");
+  if(c.nAsset>0&&c.pAsset===null) g.push(`Preis pro Tracker fehlt. ${nf(c.nAsset)} ${c.nAsset===1?"Gestell steht":"Gestelle stehen"} sonst mit «gemäss Offerte» im Vorschlag und nicht im Total.`);
   if(!has(A.laufzeit)) g.push("Vertragsdauer fehlt.");
   if(!has(A.kuendigung)) g.push("Kündigungsfrist fehlt.");
   if(!has(A.rep_name)) g.push("Ihr Name als Kontakt fehlt.");
@@ -1108,7 +1130,7 @@ function crmNote(a){
     `Ziel: ${A.ziel||"offen"}`,
     `Entscheid: ${A.entscheider||"offen"}${A.entscheider_name?" ("+A.entscheider_name+")":""}, Start ${A.start||"offen"}`,
     `Bestehendes System: ${A.tele||"offen"}${A.tele_anbieter?" ("+A.tele_anbieter+(A.vertrag_bis?", bis "+A.vertrag_bis:"")+")":""}`,
-    `Angebot: ${chf(c.monthly)} pro Monat${c.nCheck?`, dazu ${c.nCheck} zu prüfen`:""}`,
+    `Angebot: ${chf(c.monthly)} pro Monat${c.nCheck?`, dazu ${c.nCheck} zu prüfen`:""}${c.nAsset?(c.pAsset===null?`, dazu ${c.nAsset} Tracker ohne Preis`:`, davon ${chf(c.assetMonthly)} für ${c.nAsset} Tracker`):""}`,
     `Nächster Schritt: ${A.naechster||"offen"}${A.naechster_datum?", "+fmtDate(A.naechster_datum):""}`,
     A.notizen?`Notizen: ${A.notizen}`:""
   ].filter(Boolean).join("\n");
@@ -1197,7 +1219,7 @@ function onClick(e){
   renderSummary();
 }
 function applyShows(){SECTIONS.forEach(s=>s.fields.forEach(f=>{if(f.show){const w=$(`[data-wrap="${f.k}"]`);if(w)w.classList.toggle("hidden",!f.show(cur.answers))}}))}
-function updatePlaceholders(){const c=calc(cur);const a=$("#f-n_int"),b=$("#f-n_srv");if(a)a.placeholder=c.nCheck?`${nf(c.nInt)} aus Flotte, dazu ${nf(c.nCheck)} zu prüfen`:`${nf(c.nInt)} aus Flotte`;if(b)b.placeholder=`${nf(c.nSrv)} aus Flotte`}
+function updatePlaceholders(){const c=calc(cur);const a=$("#f-n_int"),b=$("#f-n_srv"),d=$("#f-n_asset");if(d)d.placeholder=c.nAsset?`${nf(c.nAsset)} aus Themen`:"";if(a)a.placeholder=c.nCheck?`${nf(c.nInt)} aus Flotte, dazu ${nf(c.nCheck)} zu prüfen`:`${nf(c.nInt)} aus Flotte`;if(b)b.placeholder=`${nf(c.nSrv)} aus Flotte`}
 function renderSummary(){
   const c=calc(cur),parts=scoreParts(cur,c),s=score(cur,c),[fl]=fitLabel(s),op=openPoints(cur,c),miss=op.filter(o=>!o.ok),gaps=proposalGaps(cur,c);
   SECTIONS.forEach(x=>{const d=$(`[data-dot="${x.id}"]`);if(d)d.className="dot "+sectionState(cur,x.id)});
@@ -1217,10 +1239,12 @@ function renderSummary(){
      <div class="kv num">
        <span>${nf(c.nInt)} × Intelligence</span><b>${chf(c.nInt*c.pInt)}</b>
        ${c.nSrv?`<span>${nf(c.nSrv)} × Service</span><b>${chf(c.nSrv*c.pSrv)}</b>`:""}
+       ${c.nAsset?`<span>${nf(c.nAsset)} × Assets</span><b>${c.pAsset===null?"Preis fehlt":chf(c.assetMonthly)}</b>`:""}
        <span class="tot">Pro Monat</span><b class="tot">${chf(c.monthly)}</b>
        ${c.nCheck?`<span>${nf(c.nCheck)} zu prüfen</span><b>+ bis ${chf(c.nCheck*c.pInt)}</b>`:""}
        <span>Pro Jahr</span><b>${chf(c.yearCost)}</b>
        <span>Aktivierung einmalig</span><b>${c.act!==null?chf(c.act):"fehlt"}</b>
+       ${c.assetOnce!==null?`<span>Tracker einmalig</span><b>${chf(c.assetOnce)}</b>`:""}
        ${has(cur.answers.budget)?`<span>Budget des Kunden</span><b>${chf(num(cur.answers.budget))}</b>`:""}
      </div>
      ${c.enterprise?`<p class="note" style="margin:10px 0 0">Ab ${PRICES.enterpriseFrom} Fahrzeugen Enterprise. Ausgehandelten Preis unter Angebot eintragen.</p>`:""}
@@ -1229,7 +1253,7 @@ function renderSummary(){
      <h3>Rechenbeispiel pro Jahr${showCalc?"":" (nicht im Vorschlag)"}</h3>
      ${c.levers.length?`<div class="kv num">${c.levers.map(l=>`<span>${esc(l.l)}</span><b>${chf(l.v)}</b>`).join("")}
        <span class="tot">Möglich</span><b class="tot">${chf(c.save)}</b>
-       <span>EasyRep</span><b>${chf(c.yearCost)}</b>
+       <span>EasyRep${c.nAsset?" für Fahrzeuge":""}</span><b>${chf(c.vehicleYear)}</b>
        <span class="tot">Differenz</span><b class="tot" style="color:${c.net>=0?"var(--good)":"var(--bad)"}">${c.net>=0?"+":"−"}${chf(Math.abs(c.net))}</b></div>
        ${c.net<0?`<p class="note" style="margin:10px 0 0">Nur intern sichtbar. Im Vorschlag steht stattdessen, was EasyRep pro Fahrzeug und Tag kostet.</p>`:""}`
      :`<p class="note" style="margin:0">Erscheint, sobald ein Thema mit Zahl erfasst ist: Ausfälle, Stunden, Rückfragen, Werkstatt oder Treibstoff.</p>`}
@@ -1277,7 +1301,7 @@ function docModel(a){
   const bed=Array.isArray(A.bedenken)?A.bedenken:[];
   const bedText={
     "Datenschutz und Team":"Die Fahrweise wird pro Fahrzeug ausgewertet, nicht um Personen zu überwachen. Fahrer sehen ihre eigenen Fahrten und Fahrzeuge, und Sie legen fest, wer im Team was sieht. Gern stellen wir EasyRep Ihrem Team gemeinsam vor.",
-    "Kosten":"Die Preise sind offen: ein fester Betrag pro Fahrzeug und Monat, dazu eine einmalige Aktivierungsgebühr pro Fahrzeug.",
+    "Kosten":"Die Preise sind offen: ein fester Betrag pro Fahrzeug und Monat, dazu eine einmalige Aktivierungsgebühr pro Fahrzeug."+(c.nAsset?" Für Gestelle und Behälter gilt ein eigener Betrag pro Tracker.":""),
     "Aufwand der Einführung":"Der Stecker kommt in die OBD-Buchse, ohne Werkstatt. Wir richten die App mit Ihren Fahrzeugen ein.",
     "Laufender Vertrag":has(A.vertrag_bis)?`Wir richten den Start auf das Ende Ihres laufenden Vertrags aus (${A.vertrag_bis}).`:"Wir richten den Start auf das Ende Ihres laufenden Vertrags aus.",
     "Passt es zu unseren Fahrzeugen?":"Vor dem Start prüfen wir Ihre Fahrzeugliste und sagen Ihnen pro Modell, welche Daten kommen."
@@ -1291,7 +1315,7 @@ function docModel(a){
   if(intro) S.push({keep:true,blocks:intro.split(/\n+/).map(t=>({t:"lead",text:t}))});
   const glance=[];
   if(top.length) glance.push({k:"Ihre wichtigsten Themen",v:top.map(p=>`${p.l}: ${p.st}`)});
-  glance.push({k:"Kosten",v:[`${chf(c.monthly)} pro Monat für ${nf(c.nInt+c.nSrv)} Fahrzeuge${c.nCheck?`, dazu ${nf(c.nCheck)} nach Prüfung`:""}`,c.act!==null?`Einmalig ${chf(c.act)} Aktivierung`:"Einmalige Aktivierung gemäss Offerte"]});
+  glance.push({k:"Kosten",v:costGlance(c)});
   if(has(A.naechster)) glance.push({k:"Nächster Schritt",v:[A.naechster+(has(A.naechster_datum)?`, ${fmtDate(A.naechster_datum)}`:"")]});
   S.push({keep:true,blocks:[{t:"h2",text:"Auf einen Blick"},{t:"glance",rows:glance}]});
 
@@ -1319,18 +1343,21 @@ function docModel(a){
   if(A.oem==="Ja") data.push({t:"p",text:"Einige Ihrer Fahrzeuge haben bereits Dienste des Herstellers. EasyRep bringt alle Fahrzeuge, egal welcher Marke, in eine Übersicht."});
   S.push({keep:true,blocks:data});
 
-  const rows=[], tot=[];
+  const rows=[], tot=[], assetPriced=c.nAsset>0&&c.pAsset!==null, assetOpen=c.nAsset>0&&c.pAsset===null;
   if(c.nInt) rows.push(["Intelligence",`Ortung, Fahrtenbuch, Fahrweise und alle Meldungen. ${chf2(c.pInt)} pro Fahrzeug und Monat.`,nf(c.nInt),chf(c.nInt*c.pInt)]);
   if(c.nSrv) rows.push(["Service",`Ohne Stecker: Werkstattaufträge, Dokumente, Kosten. ${chf2(c.pSrv)} pro Fahrzeug und Monat.`,nf(c.nSrv),chf(c.nSrv*c.pSrv)]);
-  tot.push(rows.length); rows.push(["Total pro Monat",`Pro Jahr ${chf(c.yearCost)}`,nf(c.nInt+c.nSrv),chf(c.monthly)]);
+  if(assetPriced) rows.push(["Assets",`Tracker mit eigener Batterie an Gestellen und Behältern: Karte, Rückgabeliste, Meldungen. ${chf2(c.pAsset)} pro Tracker und Monat.`,nf(c.nAsset),chf(c.assetMonthly)]);
+  if(rows.length){tot.push(rows.length); rows.push(["Total pro Monat",`Pro Jahr ${chf(c.yearCost)}`,nf(c.nInt+c.nSrv+(assetPriced?c.nAsset:0)),chf(c.monthly)])}
+  if(assetOpen) rows.push(["Assets","Tracker mit eigener Batterie an Gestellen und Behältern: Karte, Rückgabeliste, Meldungen. Nicht im Total.",nf(c.nAsset),"gemäss Offerte"]);
   if(c.nCheck) rows.push(["Nach Prüfung",`Lastwagen und Fahrzeuge vor 2008: je nach Ergebnis Intelligence oder Service, ${chf2(c.pSrv)} bis ${chf2(c.pInt)} pro Fahrzeug und Monat.`,nf(c.nCheck),`bis ${chf(c.nCheck*c.pInt)}`]);
   const cond=[];
-  cond.push(["Aktivierung",c.act!==null?`Einmalig ${chf(num(A.aktivierung))} pro Fahrzeug mit Stecker, total ${chf(c.act)}`:"Einmalig pro Fahrzeug mit Stecker, gemäss Offerte"]);
+  if(c.nInt+c.nCheck>0||!c.nAsset) cond.push(["Aktivierung",c.act!==null?`Einmalig ${chf(num(A.aktivierung))} pro Fahrzeug mit Stecker, total ${chf(c.act)}`:"Einmalig pro Fahrzeug mit Stecker, gemäss Offerte"]);
+  if(c.nAsset) cond.push(["Tracker",c.assetOnce!==null?`Einmalig ${chf(num(A.geraet_asset))} pro Gestell oder Behälter, total ${chf(c.assetOnce)}`:"Gerät und Montage einmalig, gemäss Offerte"]);
   if(has(A.laufzeit)) cond.push(["Vertragsdauer",A.laufzeit]);
   if(has(A.kuendigung)) cond.push(["Kündigungsfrist",A.kuendigung]);
   cond.push(["Gültig bis",validUntil(a)]);
   cond.push(["Preise","Alle Preise in CHF, exkl. MWST."]);
-  const costBlocks=[{t:"h2",text:"Kosten und Konditionen"},{t:"table",head:["Plan","Inhalt","Fahrzeuge","Pro Monat"],widths:["20%","50%","12%","18%"],align:["l","l","r","r"],rows,tot}];
+  const costBlocks=[{t:"h2",text:"Kosten und Konditionen"},{t:"table",head:["Plan","Inhalt",c.nAsset?"Anzahl":"Fahrzeuge","Pro Monat"],widths:["20%","50%","12%","18%"],align:["l","l","r","r"],rows,tot}];
   if(c.enterprise&&!has(A.preis_int)) costBlocks.push({t:"p",small:true,text:`Ab ${PRICES.enterpriseFrom} Fahrzeugen machen wir Ihnen ein eigenes Angebot. Die Zahlen oben rechnen mit dem Listenpreis.`});
   costBlocks.push({t:"kv",rows:cond});
   S.push({keep:true,blocks:costBlocks});
@@ -1339,7 +1366,7 @@ function docModel(a){
     const crow=c.levers.map(l=>[l.l,`${l.basis} = ${chf(l.base)}`,`${String(l.pct).replace(".",",")} %`,chf(l.v)]);
     const ctot=[crow.length];crow.push(["Mögliche Einsparung","","",chf(c.save)]);
     const cb=[{t:"h2",text:"Rechenbeispiel"},{t:"p",text:"Mit Ihren Angaben und vorsichtigen Annahmen. Die Annahmen stehen in der Tabelle, damit Sie sie selbst prüfen können."}];
-    if(c.net>=0){crow.push(["EasyRep pro Jahr","Ohne einmalige Aktivierung","",chf(c.yearCost)]);ctot.push(crow.length);crow.push(["Differenz pro Jahr","","",`+${chf(c.net)}`])}
+    if(c.net>=0){crow.push(["EasyRep pro Jahr",c.nAsset?"Für die Fahrzeuge, ohne Tracker an Gestellen und ohne einmalige Aktivierung":"Ohne einmalige Aktivierung","",chf(c.vehicleYear)]);ctot.push(crow.length);crow.push(["Differenz pro Jahr","","",`+${chf(c.net)}`])}
     cb.push({t:"table",head:["Wirkung","Grundlage","Annahme","Pro Jahr"],widths:["26%","48%","11%","15%"],align:["l","l","r","r"],rows:crow,tot:ctot});
     if(c.net<0){
       const months=Math.max(1,Math.floor(c.ausfallkosten/c.pInt));

@@ -20,4 +20,4 @@ GitHub Pages, Branch `main`, Ordner `/ (root)`. Die Seite ist für Suchmaschinen
 
 ## Preise und Inhalte anpassen
 
-In `index.html`: `PRICES` (Standardpreise), `PAINS` (Themen, Fragen, Lösungstexte), `SECTIONS` (Fragen im Gespräch), `ASSUME` (Annahmen fürs Rechenbeispiel), `INDUSTRY_FIRST` (Reihenfolge der Themen pro Branche), `EXAMPLES` (Beispieldateien pro Branche).
+In `index.html`: `PRICES` (Standardpreise; `asset` ist der Preis pro Tracker, leer = «gemäss Offerte»), `PAINS` (Themen, Fragen, Lösungstexte), `SECTIONS` (Fragen im Gespräch), `ASSUME` (Annahmen fürs Rechenbeispiel), `INDUSTRY_FIRST` (Reihenfolge der Themen pro Branche), `EXAMPLES` (Beispieldateien pro Branche).
